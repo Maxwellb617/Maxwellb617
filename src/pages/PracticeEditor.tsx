@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { CodeEditor } from '../components/CodeEditor.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
+import { SIMULATORS } from '../data/simulators.ts'
 import { getPractice } from '../data/unit1Practice.ts'
 import { checkSketch } from '../lib/checks.ts'
 import { formatDuration } from '../lib/dates.ts'
@@ -118,6 +120,7 @@ export function PracticeEditor() {
       <h2 className="text-3xl font-bold">{currentPack.title}</h2>
       <p className="leading-7">{currentPack.task}</p>
       <p className="toy-card p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
+      <SimulatorTryLink link={SIMULATORS.starter} />
 
       <div className="flex flex-wrap gap-2">
         {(['main', 'remix', 'debug'] as Variant[]).map((item) => (

@@ -4,7 +4,9 @@ import { CodeBlock } from '../components/CodeBlock.tsx'
 import { MatchBoard } from '../components/ExerciseView.tsx'
 import { FeedbackPanel } from '../components/FeedbackPanel.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { BOARD_CHALLENGE } from '../data/boardChallenge.ts'
+import { SIMULATORS } from '../data/simulators.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 export function BoardChallenge() {
@@ -23,6 +25,7 @@ export function BoardChallenge() {
       <p className="text-sm text-muted">{BOARD_CHALLENGE.note}</p>
       <CodeBlock code={BOARD_CHALLENGE.sketch} caption="Reading example. Later LED skills are labeled in the matches." />
       <SimulationPreview kind="blink-later" />
+      <SimulatorTryLink link={SIMULATORS.blink} />
       <MatchBoard
         key={round}
         pairs={BOARD_CHALLENGE.pairs}

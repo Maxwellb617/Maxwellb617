@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { ExerciseView } from '../components/ExerciseView.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
+import { simulatorForLesson } from '../data/simulators.ts'
 import { getLesson, UNIT1_LESSONS } from '../data/unit1Lessons.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
@@ -80,6 +82,7 @@ export function LessonPlayer() {
           ) : null}
           {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} /> : null}
           {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+          <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
           <button
             type="button"
             className="toy-btn min-h-12 w-full bg-copper text-lg text-[#1a120c]"
