@@ -52,7 +52,9 @@ export function ExerciseView({
         <MatchExercise exercise={exercise} locked={locked} onFinish={finish} />
       ) : null}
       {locked ? (
-        <FeedbackPanel correct={correct} explanation={exercise.explanation} analogy={exercise.analogy} />
+        <div className="relative z-0 pt-2">
+          <FeedbackPanel correct={correct} explanation={exercise.explanation} analogy={exercise.analogy} />
+        </div>
       ) : null}
     </div>
   )
@@ -91,7 +93,7 @@ function ChoiceExercise({
         type="button"
         disabled={!picked || locked}
         onClick={() => onFinish(picked === exercise.answerId)}
-        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -134,7 +136,7 @@ function FillExercise({
         onClick={() =>
           onFinish(values.every((value, index) => normalizeAnswer(value) === exercise.answers[index]))
         }
-        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -182,7 +184,7 @@ function ReorderExercise({
         type="button"
         disabled={locked}
         onClick={() => onFinish(lines.join('\n') === exercise.lines.join('\n'))}
-        className="toy-btn min-h-12 w-full bg-copper text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink"
       >
         Check order
       </button>
@@ -219,7 +221,7 @@ function SpotBugExercise({
         type="button"
         disabled={picked === null || locked}
         onClick={() => onFinish(picked === exercise.bugLineIndex)}
-        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check line
       </button>
@@ -285,7 +287,7 @@ function MatchExercise({
         type="button"
         disabled={!complete || locked}
         onClick={() => onFinish(exercise.pairs.every((pair) => map[pair.id] === pair.behavior))}
-        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check matches
       </button>
