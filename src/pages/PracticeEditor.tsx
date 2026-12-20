@@ -117,7 +117,7 @@ export function PracticeEditor() {
       <p className="text-sm uppercase tracking-wide text-muted">{currentPrompt.level} practice</p>
       <h2 className="text-3xl font-bold">{currentPack.title}</h2>
       <p className="leading-7">{currentPack.task}</p>
-      <p className="rounded-2xl bg-panel p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
+      <p className="toy-card p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
 
       <div className="flex flex-wrap gap-2">
         {(['main', 'remix', 'debug'] as Variant[]).map((item) => (
@@ -126,7 +126,7 @@ export function PracticeEditor() {
             type="button"
             disabled={item !== 'main' && !extrasUnlocked}
             onClick={() => switchVariant(item)}
-            className={`min-h-11 rounded-xl px-3 text-sm ${variant === item ? 'bg-copper text-board' : 'bg-panel'}`}
+            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-ink' : 'bg-white text-ink shadow-[0_6px_0_#e0b24a]'}`}
           >
             {item === 'main' ? 'Main prompt' : item === 'remix' ? 'Remix' : 'Debug it'}
           </button>
@@ -146,22 +146,22 @@ export function PracticeEditor() {
       <div className="grid gap-2 sm:grid-cols-2">
         <button
           type="button"
-          className="min-h-12 rounded-2xl bg-panel-2 font-semibold"
+          className="toy-btn toy-btn-sky min-h-12 bg-sky text-white"
           onClick={() => setHintLevel((level) => Math.min(3, level + 1))}
         >
           Hint {Math.min(3, hintLevel + 1)}
         </button>
         <button
           type="button"
-          className="min-h-12 rounded-2xl bg-copper font-semibold text-board"
+          className="toy-btn min-h-12 bg-copper text-ink"
           onClick={() => runCheck(currentPack.rules)}
         >
           Check sketch
         </button>
       </div>
 
-      {hintLevel >= 1 ? <p className="rounded-2xl bg-panel p-4 text-sm">Hint 1, concept: {currentPrompt.hints.concept}</p> : null}
-      {hintLevel >= 2 ? <p className="rounded-2xl bg-panel p-4 text-sm">Hint 2, pieces: {currentPrompt.hints.pieces}</p> : null}
+      {hintLevel >= 1 ? <p className="toy-card p-4 text-sm">Hint 1, concept: {currentPrompt.hints.concept}</p> : null}
+      {hintLevel >= 2 ? <p className="toy-card p-4 text-sm">Hint 2, pieces: {currentPrompt.hints.pieces}</p> : null}
       {hintLevel >= 3 ? (
         <div className="space-y-2">
           <p className="text-sm">Hint 3, partial code:</p>
@@ -170,7 +170,7 @@ export function PracticeEditor() {
       ) : null}
 
       {result ? (
-        <section className="space-y-2 rounded-2xl border border-line bg-panel p-4" aria-live="polite">
+        <section className="toy-card space-y-2 p-4" aria-live="polite">
           <h3 className="font-semibold">{result.passed ? 'Ready to test on your board' : 'Checks found a few snags'}</h3>
           {result.messages.map((message) => (
             <p key={message.text} className="text-sm">
@@ -183,7 +183,7 @@ export function PracticeEditor() {
       {attempted ? (
         <button
           type="button"
-          className="min-h-12 w-full rounded-2xl border border-copper font-semibold"
+          className="toy-btn toy-btn-sky min-h-12 w-full bg-sky text-white"
           onClick={() => {
             setShowSolution(true)
             setExtrasUnlocked(true)
@@ -201,7 +201,7 @@ export function PracticeEditor() {
           <CodeBlock code={currentPack.solution} />
           <ul className="space-y-2">
             {currentPack.lines.map((item: LineExplain, index) => (
-              <li key={`${item.line}-${index}`} className="rounded-xl bg-panel p-3 text-sm">
+              <li key={`${item.line}-${index}`} className="toy-card p-3 text-sm">
                 <code className="font-mono text-copper-2">{item.line}</code>
                 <p className="mt-1 text-muted">{item.explain}</p>
               </li>
@@ -209,10 +209,10 @@ export function PracticeEditor() {
           </ul>
           {variant === 'main' ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className="min-h-12 rounded-2xl bg-panel-2 font-semibold" onClick={() => switchVariant('remix')}>
+              <button type="button" className="toy-btn toy-btn-sky min-h-12 bg-sky text-white" onClick={() => switchVariant('remix')}>
                 Try the Remix
               </button>
-              <button type="button" className="min-h-12 rounded-2xl bg-panel-2 font-semibold" onClick={() => switchVariant('debug')}>
+              <button type="button" className="toy-btn min-h-12 bg-copper text-ink" onClick={() => switchVariant('debug')}>
                 Try Debug it
               </button>
             </div>
@@ -227,7 +227,7 @@ export function PracticeEditor() {
         ) : (
           <ul className="space-y-2">
             {relatedAttempts.map((attempt) => (
-              <li key={attempt.id} className="rounded-2xl bg-panel p-3 text-sm">
+              <li key={attempt.id} className="toy-card p-3 text-sm">
                 <p>
                   {attempt.variant} · {attempt.passed ? 'passed' : 'needs work'} · {formatDuration(attempt.durationMs)}
                 </p>

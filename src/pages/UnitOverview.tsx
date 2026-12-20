@@ -11,7 +11,7 @@ export function UnitOverview() {
       <Link to="/" className="inline-flex min-h-11 items-center text-sm text-copper-2">
         ← Back to path
       </Link>
-      <section className="rounded-3xl border border-line bg-panel p-5">
+      <section className="toy-card p-5">
         <p className="text-sm text-copper-2">Unit 1</p>
         <h2 className="text-3xl font-bold">Sketch structure</h2>
         <p className="mt-2 text-muted">
@@ -29,7 +29,7 @@ export function UnitOverview() {
               <Link
                 key={lesson.id}
                 to={`/unit/1/lesson/${lesson.id}`}
-                className="flex min-h-14 items-center justify-between rounded-2xl border border-line bg-panel px-4 py-3"
+                className="toy-card flex min-h-14 items-center justify-between px-4 py-3"
               >
                 <span>
                   <span className="block text-xs text-muted">Lesson {index + 1} · {lesson.minutes} min</span>
@@ -46,7 +46,7 @@ export function UnitOverview() {
         <h3 className="mb-3 text-xl font-semibold">Board challenge</h3>
         <Link
           to="/unit/1/challenge"
-          className="flex min-h-14 items-center justify-between rounded-2xl border border-line bg-panel px-4 py-3"
+          className="toy-card flex min-h-14 items-center justify-between px-4 py-3"
         >
           <span>
             <span className="block text-xs text-muted">Read, do not wire</span>
@@ -65,7 +65,7 @@ export function UnitOverview() {
               <Link
                 key={prompt.id}
                 to={`/unit/1/practice/${prompt.id}`}
-                className="flex min-h-14 items-center justify-between rounded-2xl border border-line bg-panel px-4 py-3"
+                className="toy-card flex min-h-14 items-center justify-between px-4 py-3"
               >
                 <span>
                   <span className="block text-xs text-muted">{prompt.level}</span>

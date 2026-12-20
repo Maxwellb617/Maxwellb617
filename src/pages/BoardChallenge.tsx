@@ -19,7 +19,7 @@ export function BoardChallenge() {
         ← Unit 1
       </Link>
       <h2 className="text-3xl font-bold">{BOARD_CHALLENGE.title}</h2>
-      <p className="rounded-2xl bg-panel p-4 text-sm">Wiring: {BOARD_CHALLENGE.wiring}</p>
+      <p className="toy-card p-4 text-sm">Wiring: {BOARD_CHALLENGE.wiring}</p>
       <p className="text-sm text-muted">{BOARD_CHALLENGE.note}</p>
       <CodeBlock code={BOARD_CHALLENGE.sketch} caption="Reading example. Later LED skills are labeled in the matches." />
       <SimulationPreview kind="blink-later" />
@@ -47,7 +47,7 @@ export function BoardChallenge() {
       {locked && !correct ? (
         <button
           type="button"
-          className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board"
+          className="toy-btn min-h-12 w-full bg-copper text-ink"
           onClick={() => {
             setLocked(false)
             setCorrect(false)

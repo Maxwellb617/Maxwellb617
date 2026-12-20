@@ -33,10 +33,10 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
   }, [kind])
 
   return (
-    <section className="rounded-2xl border border-line bg-panel p-4" aria-label="Simulated board preview">
+    <section className="toy-card p-4" aria-label="Simulated board preview">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold">Board preview</h2>
-        <span className="rounded-full bg-board px-3 py-1 text-xs text-copper-2">
+        <h2 className="text-2xl">Board preview</h2>
+        <span className="rounded-full bg-board-2 px-3 py-1 text-xs font-extrabold text-copper-2">
           {kind === 'blink-later' ? 'Later-skill preview' : 'Structure preview'}
         </span>
       </div>
@@ -47,13 +47,13 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
       </p>
       <div className="mb-4 flex items-center gap-4">
         <div
-          className={`h-12 w-12 rounded-full border-4 ${
-            ledOn ? 'led-on border-led bg-led' : 'border-led-dim bg-[#1a2a20]'
+          className={`h-14 w-14 rounded-full border-4 ${
+            ledOn ? 'led-on border-copper bg-amber' : 'border-line bg-[#d7ecff]'
           }`}
           aria-hidden="true"
         />
         <div>
-          <p className="font-medium">{ledOn ? 'Virtual LED is on' : 'Virtual LED is off'}</p>
+          <p className="text-lg">{ledOn ? 'Virtual LED is on' : 'Virtual LED is off'}</p>
           <p className="text-sm text-muted">
             {kind === 'setup-loop'
               ? 'The LED stays off because this Unit 1 sketch does not control a pin.'
@@ -61,8 +61,8 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
           </p>
         </div>
       </div>
-      <div className="rounded-xl bg-[#0d120c] p-3 font-mono text-xs leading-6 text-led">
-        <p className="mb-1 text-copper-2">Fake Serial Monitor</p>
+      <div className="rounded-3xl border-4 border-sky bg-lcd p-3 font-mono text-xs leading-6 text-[#ffe08a]">
+        <p className="mb-1 text-[#5ed0ff]">Fake Serial Monitor</p>
         {lines.map((line, index) => (
           <p key={`${line}-${index}`}>{line}</p>
         ))}

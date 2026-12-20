@@ -1,6 +1,6 @@
 import { highlightArduino } from '../lib/highlight.ts'
 
-// Read-only code with Arduino colors. Used in lessons and solutions.
+// Read-only code on a toy LCD screen. Used in lessons and solutions.
 export function CodeBlock({
   code,
   caption,
@@ -9,21 +9,13 @@ export function CodeBlock({
   caption?: string
 }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-[#0d120c]">
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-6 text-ink sm:text-sm">
+    <figure className="overflow-hidden rounded-[28px] border-4 border-sky bg-lcd shadow-[0_8px_0_#154ea8]">
+      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-6 text-lcd-ink sm:text-sm">
         <code dangerouslySetInnerHTML={{ __html: highlightArduino(code) }} />
       </pre>
       {caption ? (
-        <figcaption className="border-t border-line px-4 py-2 text-sm text-muted">{caption}</figcaption>
+        <figcaption className="border-t-4 border-sky/40 px-4 py-2 text-sm text-[#d7ecff]">{caption}</figcaption>
       ) : null}
-      <style>{`
-        .tok-comment { color: #8aa07a; font-style: italic; }
-        .tok-key { color: #e0a15a; }
-        .tok-later { color: #7dffb3; }
-        .tok-num { color: #f0c14a; }
-        .tok-string { color: #f0c14a; }
-        .tok-punct { color: #d7c7b0; }
-      `}</style>
     </figure>
   )
 }

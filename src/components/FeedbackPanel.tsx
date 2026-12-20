@@ -11,13 +11,13 @@ export function FeedbackPanel({
 }) {
   return (
     <div
-      className={`correct-pop rounded-2xl border p-4 ${
-        correct ? 'border-led bg-[#173022]' : 'border-coral bg-[#2a1b18]'
+      className={`correct-pop rounded-[28px] border-4 p-4 ${
+        correct ? 'border-led bg-[#d8f6ef] shadow-[0_8px_0_#0b6e60]' : 'border-coral bg-[#ffe0e4] shadow-[0_8px_0_#d7263d]'
       }`}
       role="status"
     >
-      <p className="mb-2 text-lg font-semibold">
-        {correct ? 'Yes. That traces cleanly.' : 'Not quite. Here is the snag.'}
+      <p className="mb-2 text-2xl">
+        {correct ? 'Yes! That traces cleanly.' : 'Oops. Not quite. Here is the snag.'}
       </p>
       <p className="text-sm leading-6 text-ink">{explanation}</p>
       {analogy ? <p className="mt-2 text-sm leading-6 text-muted">Designer note: {analogy}</p> : null}

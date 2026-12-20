@@ -7,33 +7,33 @@ export function ProgressView() {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-3xl font-bold">Progress</h2>
+      <h2 className="text-4xl">Progress</h2>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-panel p-4">
+        <div className="toy-card bg-board-2 p-4">
           <p className="text-sm text-muted">XP</p>
-          <p className="text-3xl font-bold">{progress.xp}</p>
+          <p className="text-4xl">{progress.xp}</p>
         </div>
-        <div className="rounded-2xl bg-panel p-4">
+        <div className="toy-card bg-[#d7ecff] p-4">
           <p className="text-sm text-muted">Daily streak</p>
-          <p className="text-3xl font-bold">{progress.streak}</p>
+          <p className="text-4xl">{progress.streak}</p>
         </div>
       </div>
-      <section className="rounded-2xl bg-panel p-4">
-        <h3 className="font-semibold">Unit completion</h3>
+      <section className="toy-card p-4">
+        <h3 className="text-2xl">Unit completion</h3>
         <p className="mt-2 text-sm text-muted">Unit 1 is {Math.round(unit1ProgressRatio(progress) * 100)}% complete.</p>
-        <p className="mt-1 text-sm">{unitDone ? 'Badge: Unit 1 Sketch structure' : 'Unit 1 badge is still dark.'}</p>
+        <p className="mt-1 text-sm">{unitDone ? 'Badge: Unit 1 Sketch structure' : 'Unit 1 badge is still waiting.'}</p>
         <p className="mt-2 text-sm text-muted">
           Badges: {progress.badges.length ? progress.badges.join(', ') : 'none yet'}
         </p>
       </section>
       <section>
-        <h3 className="mb-2 text-lg font-semibold">Saved practice attempts</h3>
+        <h3 className="mb-2 text-2xl">Saved practice attempts</h3>
         {progress.attempts.length === 0 ? (
           <p className="text-sm text-muted">Practice attempts will show the code you tried and how long it took.</p>
         ) : (
           <ul className="space-y-2">
             {progress.attempts.map((attempt) => (
-              <li key={attempt.id} className="rounded-2xl border border-line bg-panel p-3">
+              <li key={attempt.id} className="toy-card p-3">
                 <p className="text-sm">
                   {attempt.promptId} · {attempt.variant} · {attempt.passed ? 'passed' : 'not yet'} ·{' '}
                   {formatDuration(attempt.durationMs)} · {formatWhen(attempt.submittedAt)}

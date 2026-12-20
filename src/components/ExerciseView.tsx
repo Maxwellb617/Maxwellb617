@@ -79,8 +79,8 @@ function ChoiceExercise({
             type="button"
             disabled={locked}
             onClick={() => setPicked(choice.id)}
-            className={`min-h-12 w-full rounded-2xl border px-4 py-3 text-left ${
-              selected ? 'border-copper bg-panel-2' : 'border-line bg-panel'
+            className={`min-h-12 w-full rounded-2xl border-4 px-4 py-3 text-left ${
+              selected ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
             }`}
           >
             {choice.label}
@@ -91,7 +91,7 @@ function ChoiceExercise({
         type="button"
         disabled={!picked || locked}
         onClick={() => onFinish(picked === exercise.answerId)}
-        className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board disabled:opacity-40"
+        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -123,7 +123,7 @@ function FillExercise({
               next[index] = event.target.value
               setValues(next)
             }}
-            className="mt-1 min-h-12 w-full rounded-xl border border-line bg-panel px-3 font-mono"
+            className="mt-1 min-h-12 w-full rounded-2xl border-4 border-line bg-panel px-3 font-mono"
           />
         </label>
       ))}
@@ -134,7 +134,7 @@ function FillExercise({
         onClick={() =>
           onFinish(values.every((value, index) => normalizeAnswer(value) === exercise.answers[index]))
         }
-        className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board disabled:opacity-40"
+        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -168,12 +168,12 @@ function ReorderExercise({
   return (
     <div className="space-y-2">
       {lines.map((line, index) => (
-        <div key={`${line}-${index}`} className="flex items-center gap-2 rounded-2xl border border-line bg-panel p-2">
+        <div key={`${line}-${index}`} className="flex items-center gap-2 rounded-3xl border-4 border-line bg-panel p-2 shadow-[0_5px_0_#e0b24a]">
           <code className="flex-1 font-mono text-sm">{line || ' '}</code>
-          <button type="button" className="min-h-11 min-w-11 rounded-xl bg-panel-2" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
+          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-white" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
             ↑
           </button>
-          <button type="button" className="min-h-11 min-w-11 rounded-xl bg-panel-2" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
+          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-white" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
             ↓
           </button>
         </div>
@@ -182,7 +182,7 @@ function ReorderExercise({
         type="button"
         disabled={locked}
         onClick={() => onFinish(lines.join('\n') === exercise.lines.join('\n'))}
-        className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board"
+        className="toy-btn min-h-12 w-full bg-copper text-ink"
       >
         Check order
       </button>
@@ -208,8 +208,8 @@ function SpotBugExercise({
           type="button"
           disabled={locked}
           onClick={() => setPicked(index)}
-          className={`min-h-12 w-full rounded-xl border px-3 py-2 text-left font-mono text-sm ${
-            picked === index ? 'border-copper bg-panel-2' : 'border-line bg-panel'
+          className={`min-h-12 w-full rounded-2xl border-4 px-3 py-2 text-left font-mono text-sm ${
+            picked === index ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
           }`}
         >
           {line || ' '}
@@ -219,7 +219,7 @@ function SpotBugExercise({
         type="button"
         disabled={picked === null || locked}
         onClick={() => onFinish(picked === exercise.bugLineIndex)}
-        className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board disabled:opacity-40"
+        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check line
       </button>
@@ -258,12 +258,12 @@ function MatchExercise({
             type="button"
             disabled={locked}
             onClick={() => setSelectedCode(pair.id)}
-            className={`min-h-12 w-full rounded-xl border px-3 py-2 text-left font-mono text-sm ${
-              selectedCode === pair.id ? 'border-copper bg-panel-2' : 'border-line bg-panel'
+            className={`min-h-12 w-full rounded-2xl border-4 px-3 py-2 text-left font-mono text-sm ${
+              selectedCode === pair.id ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
             }`}
           >
             {pair.code}
-            {map[pair.id] ? <span className="mt-1 block font-sans text-xs text-led">→ {map[pair.id]}</span> : null}
+            {map[pair.id] ? <span className="mt-1 block font-sans text-xs text-sky">Matched: {map[pair.id]}</span> : null}
           </button>
         ))}
       </div>
@@ -275,7 +275,7 @@ function MatchExercise({
             type="button"
             disabled={locked || !selectedCode}
             onClick={() => chooseBehavior(behavior)}
-            className="min-h-12 w-full rounded-xl border border-line bg-board-2 px-3 py-2 text-left text-sm disabled:opacity-50"
+            className="min-h-12 w-full rounded-2xl border-4 border-line bg-board-2 px-3 py-2 text-left text-sm shadow-[0_5px_0_#e0b24a] disabled:opacity-50"
           >
             {behavior}
           </button>
@@ -285,7 +285,7 @@ function MatchExercise({
         type="button"
         disabled={!complete || locked}
         onClick={() => onFinish(exercise.pairs.every((pair) => map[pair.id] === pair.behavior))}
-        className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board disabled:opacity-40"
+        className="toy-btn min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
       >
         Check matches
       </button>

@@ -6,23 +6,23 @@ export function AppShell() {
   const { progress } = useProgress()
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex min-h-12 flex-1 items-center justify-center rounded-xl px-3 text-sm font-semibold ${
-      isActive ? 'bg-copper text-board' : 'text-muted'
+    `toy-btn flex min-h-12 flex-1 items-center justify-center px-3 text-base ${
+      isActive ? 'bg-copper text-ink' : 'bg-white text-ink shadow-[0_6px_0_#e0b24a]'
     }`
 
   return (
     <div className="mx-auto flex min-h-svh w-full max-w-3xl flex-col">
-      <header className="sticky top-0 z-10 border-b border-line bg-board/90 px-4 py-3 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b-4 border-line bg-board/95 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-copper-2">Personal path</p>
-            <h1 className="text-2xl font-bold">Trace</h1>
+            <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-copper-2">Toy bench</p>
+            <h1 className="text-4xl">Trace</h1>
           </div>
           <div className="flex gap-2 text-sm">
-            <span className="rounded-full bg-panel px-3 py-2">
+            <span className="toy-chip px-3 py-2">
               XP <strong>{progress.xp}</strong>
             </span>
-            <span className="rounded-full bg-panel px-3 py-2">
+            <span className="toy-chip bg-board-2 px-3 py-2">
               Streak <strong>{progress.streak}</strong>
             </span>
           </div>
@@ -31,7 +31,7 @@ export function AppShell() {
       <main className="flex-1 px-4 py-5 pb-28">
         <Outlet />
       </main>
-      <nav className="fixed inset-x-0 bottom-0 border-t border-line bg-board/95 px-3 py-3">
+      <nav className="fixed inset-x-0 bottom-0 border-t-4 border-line bg-board/95 px-3 py-3">
         <div className="mx-auto flex max-w-3xl gap-2">
           <NavLink to="/" end className={linkClass}>
             Path

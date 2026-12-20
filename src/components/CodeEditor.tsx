@@ -71,16 +71,16 @@ export function CodeEditor({
         </label>
         <button
           type="button"
-          className="min-h-11 rounded-xl bg-panel-2 px-3 text-sm"
+          className="toy-btn toy-btn-sky min-h-11 bg-sky px-3 text-sm text-white"
           onClick={() => setOpen((current) => !current)}
         >
           Autocomplete
         </button>
       </div>
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-[#0d120c]">
+      <div className="relative overflow-hidden rounded-[28px] border-4 border-sky bg-lcd shadow-[0_8px_0_#154ea8]">
         <pre
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-auto whitespace-pre p-4 font-mono text-[13px] leading-6 text-ink sm:text-sm"
+          className="pointer-events-none absolute inset-0 overflow-auto whitespace-pre p-4 font-mono text-[13px] leading-6 text-lcd-ink sm:text-sm"
           dangerouslySetInnerHTML={{ __html: `${highlighted}\n` }}
         />
         <textarea
@@ -93,7 +93,7 @@ export function CodeEditor({
             setOpen(true)
           }}
           onKeyDown={onKeyDown}
-          className="relative min-h-64 w-full resize-y whitespace-pre bg-transparent p-4 font-mono text-[13px] leading-6 text-transparent caret-led outline-none sm:text-sm"
+          className="relative min-h-64 w-full resize-y whitespace-pre bg-transparent p-4 font-mono text-[13px] leading-6 text-transparent caret-amber outline-none sm:text-sm"
         />
       </div>
       <p className="mt-2 text-xs text-muted">Tip: press Ctrl+Space or tap Autocomplete. Tab accepts the first suggestion.</p>
@@ -103,7 +103,7 @@ export function CodeEditor({
             <li key={item.label}>
               <button
                 type="button"
-                className="min-h-11 w-full rounded-xl border border-line bg-panel px-2 font-mono text-xs"
+                className="min-h-11 w-full rounded-2xl border-4 border-line bg-panel px-2 font-mono text-xs shadow-[0_4px_0_#e0b24a]"
                 onClick={() => insertSnippet(item.insert)}
               >
                 {item.label}
@@ -112,14 +112,6 @@ export function CodeEditor({
           ))}
         </ul>
       ) : null}
-      <style>{`
-        .tok-comment { color: #8aa07a; font-style: italic; }
-        .tok-key { color: #e0a15a; }
-        .tok-later { color: #7dffb3; }
-        .tok-num { color: #f0c14a; }
-        .tok-string { color: #f0c14a; }
-        .tok-punct { color: #d7c7b0; }
-      `}</style>
     </div>
   )
 }
