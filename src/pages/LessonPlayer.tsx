@@ -43,6 +43,10 @@ export function LessonPlayer() {
     setResolved(true)
     setLastCorrect(correct)
     markExercise(exercise.id, exercise.prompt, lesson.id, correct)
+    // Keep the check button and the new feedback above the bottom nav.
+    requestAnimationFrame(() => {
+      document.getElementById('trace-lesson-actions')?.scrollIntoView({ block: 'end', behavior: 'smooth' })
+    })
   }
 
   function goNext() {
@@ -89,8 +93,9 @@ export function LessonPlayer() {
           <ExerciseView key={exercise.id} exercise={exercise} onResolved={handleResolved} />
           {resolved ? (
             <button
+              id="trace-lesson-actions"
               type="button"
-              className="toy-btn toy-btn-teal min-h-12 w-full bg-led text-lg text-white"
+              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-white"
               onClick={goNext}
             >
               {lastCorrect ? 'Continue' : 'Continue after reading the explanation'}

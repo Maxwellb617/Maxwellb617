@@ -11,7 +11,7 @@ export function FeedbackPanel({
 }) {
   return (
     <div
-      className={`correct-pop rounded-[28px] border-4 p-4 ${
+      className={`correct-pop relative z-0 mt-3 rounded-[28px] border-4 p-4 ${
         correct ? 'border-led bg-[#d8f6ef] shadow-[0_8px_0_#0b6e60]' : 'border-coral bg-[#ffe0e4] shadow-[0_8px_0_#d7263d]'
       }`}
       role="status"
