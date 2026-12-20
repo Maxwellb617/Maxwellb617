@@ -1,0 +1,48 @@
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { AppShell } from './components/AppShell.tsx'
+import { BoardChallenge } from './pages/BoardChallenge.tsx'
+import { HomePath } from './pages/HomePath.tsx'
+import { LessonPlayer } from './pages/LessonPlayer.tsx'
+import { PracticeEditor } from './pages/PracticeEditor.tsx'
+import { ProgressView } from './pages/ProgressView.tsx'
+import { ReviewMode } from './pages/ReviewMode.tsx'
+import { UnitOverview } from './pages/UnitOverview.tsx'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+function LessonRoute() {
+  const { lessonId } = useParams()
+  return <LessonPlayer key={lessonId} />
+}
+
+function PracticeRoute() {
+  const { promptId } = useParams()
+  return <PracticeEditor key={promptId} />
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route path="/" element={<HomePath />} />
+          <Route path="/progress" element={<ProgressView />} />
+          <Route path="/review" element={<ReviewMode />} />
+          <Route path="/unit/1" element={<UnitOverview />} />
+          <Route path="/unit/1/lesson/:lessonId" element={<LessonRoute />} />
+          <Route path="/unit/1/practice/:promptId" element={<PracticeRoute />} />
+          <Route path="/unit/1/challenge" element={<BoardChallenge />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </>
+  )
+}
