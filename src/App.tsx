@@ -36,8 +36,8 @@ export default function App() {
           <Route path="/" element={<HomePath />} />
           <Route path="/progress" element={<ProgressView />} />
           <Route path="/review" element={<ReviewMode />} />
-          <Route path="/unit/1" element={<UnitOverview />} />
-          <Route path="/unit/1/lesson/:lessonId" element={<LessonRoute />} />
+          <Route path="/unit/:unitId" element={<UnitOverview />} />
+          <Route path="/unit/:unitId/lesson/:lessonId" element={<LessonRoute />} />
           <Route path="/unit/1/practice/:promptId" element={<PracticeRoute />} />
           <Route path="/unit/1/challenge" element={<BoardChallenge />} />
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { ExerciseView } from '../components/ExerciseView.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { simulatorForLesson } from '../data/simulators.ts'
-import { getLesson, UNIT1_LESSONS } from '../data/unit1Lessons.ts'
+import { getLesson, lessonsForUnit } from '../data/lessons.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 export function LessonPlayer() {
-  const { lessonId = '' } = useParams()
+  const { lessonId = '', unitId = '1' } = useParams()
+  const unitNumber = Number(unitId)
+  const lessons = lessonsForUnit(unitNumber)
   const lesson = getLesson(lessonId)
   const navigate = useNavigate()
   const { markExercise, markLesson } = useProgress()
@@ -28,14 +30,16 @@ export function LessonPlayer() {
 
   const exercise = lesson?.exercises[index]
   const nextLesson = useMemo(() => {
-    const current = UNIT1_LESSONS.findIndex((item) => item.id === lessonId)
-    return UNIT1_LESSONS[current + 1]
-  }, [lessonId])
+    const current = lessons.findIndex((item) => item.id === lessonId)
+    return lessons[current + 1]
+  }, [lessonId, lessons])
 
-  if (!lesson) {
+  if (lessons.length === 0) return <Navigate to="/" replace />
+
+  if (!lesson || !lessons.some((item) => item.id === lesson.id)) {
     return (
       <p>
-        Lesson not found. <Link to="/unit/1">Back to Unit 1</Link>
+        Lesson not found. <Link to={`/unit/${unitNumber}`}>Back to Unit {unitNumber}</Link>
       </p>
     )
   }
@@ -59,14 +63,14 @@ export function LessonPlayer() {
       return
     }
     markLesson(lesson.id)
-    if (nextLesson) navigate(`/unit/1/lesson/${nextLesson.id}`)
-    else navigate('/unit/1')
+    if (nextLesson) navigate(`/unit/${unitNumber}/lesson/${nextLesson.id}`)
+    else navigate(`/unit/${unitNumber}`)
   }
 
   return (
     <div className="space-y-4">
-      <Link to="/unit/1" className="inline-flex min-h-11 items-center text-sm text-copper-2">
-        ← Unit 1
+      <Link to={`/unit/${unitNumber}`} className="inline-flex min-h-11 items-center text-sm text-copper-2">
+        ← Unit {unitNumber}
       </Link>
       <p className="text-sm text-muted">
         {lesson.minutes} min · {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : 'Intro'}
