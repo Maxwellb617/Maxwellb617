@@ -1,0 +1,103 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { CodeBlock } from '../components/CodeBlock.tsx'
+import { ExerciseView } from '../components/ExerciseView.tsx'
+import { SimulationPreview } from '../components/SimulationPreview.tsx'
+import { getLesson, UNIT1_LESSONS } from '../data/unit1Lessons.ts'
+import { useProgress } from '../state/ProgressContext.tsx'
+
+export function LessonPlayer() {
+  const { lessonId = '' } = useParams()
+  const lesson = getLesson(lessonId)
+  const navigate = useNavigate()
+  const { markExercise, markLesson } = useProgress()
+  const [started, setStarted] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [resolved, setResolved] = useState(false)
+  const [lastCorrect, setLastCorrect] = useState(false)
+
+  // The same player is reused when the route lesson changes, so start fresh.
+  useEffect(() => {
+    setStarted(false)
+    setIndex(0)
+    setResolved(false)
+    setLastCorrect(false)
+  }, [lessonId])
+
+  const exercise = lesson?.exercises[index]
+  const nextLesson = useMemo(() => {
+    const current = UNIT1_LESSONS.findIndex((item) => item.id === lessonId)
+    return UNIT1_LESSONS[current + 1]
+  }, [lessonId])
+
+  if (!lesson) {
+    return (
+      <p>
+        Lesson not found. <Link to="/unit/1">Back to Unit 1</Link>
+      </p>
+    )
+  }
+
+  function handleResolved(correct: boolean) {
+    if (!exercise || !lesson) return
+    setResolved(true)
+    setLastCorrect(correct)
+    markExercise(exercise.id, exercise.prompt, lesson.id, correct)
+  }
+
+  function goNext() {
+    if (!lesson) return
+    if (index < lesson.exercises.length - 1) {
+      setIndex(index + 1)
+      setResolved(false)
+      return
+    }
+    markLesson(lesson.id)
+    if (nextLesson) navigate(`/unit/1/lesson/${nextLesson.id}`)
+    else navigate('/unit/1')
+  }
+
+  return (
+    <div className="space-y-4">
+      <Link to="/unit/1" className="inline-flex min-h-11 items-center text-sm text-copper-2">
+        ← Unit 1
+      </Link>
+      <p className="text-sm text-muted">
+        {lesson.minutes} min · {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : 'Intro'}
+      </p>
+      <h2 className="text-3xl font-bold">{lesson.title}</h2>
+
+      {!started ? (
+        <div className="space-y-4">
+          <p className="leading-7">{lesson.intro}</p>
+          {lesson.analogy ? <p className="rounded-2xl bg-panel p-4 text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
+          {lesson.laterSkillNote ? (
+            <p className="rounded-2xl border border-amber/40 bg-[#2a2414] p-4 text-sm">{lesson.laterSkillNote}</p>
+          ) : null}
+          {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} /> : null}
+          {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+          <button
+            type="button"
+            className="min-h-12 w-full rounded-2xl bg-copper font-semibold text-board"
+            onClick={() => setStarted(true)}
+          >
+            Start exercises
+          </button>
+        </div>
+      ) : exercise ? (
+        <div className="space-y-4">
+          <ExerciseView key={exercise.id} exercise={exercise} onResolved={handleResolved} />
+          {resolved ? (
+            <button
+              type="button"
+              className="min-h-12 w-full rounded-2xl bg-led font-semibold text-board"
+              onClick={goNext}
+            >
+              {lastCorrect ? 'Continue' : 'Continue after reading the explanation'}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  )
+}

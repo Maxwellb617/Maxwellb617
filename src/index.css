@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Trace visual identity: dark circuit board, copper traces, LED glow. */
+@theme {
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-board: #12160f;
+  --color-board-2: #1a2116;
+  --color-panel: #222b1c;
+  --color-panel-2: #2b3624;
+  --color-ink: #f4efe4;
+  --color-muted: #b7c0a8;
+  --color-copper: #c17a45;
+  --color-copper-2: #e0a15a;
+  --color-led: #7dffb3;
+  --color-led-dim: #2f6b4a;
+  --color-amber: #f0c14a;
+  --color-coral: #e07060;
+  --color-line: #3a4634;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(193, 122, 69, 0.12), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(125, 255, 179, 0.08), transparent 24%),
+    #12160f;
+  color: #f4efe4;
+  font-family: var(--font-sans);
+}
+
+/* Breadboard-hole texture used on cards and the path. */
+.board-holes {
+  background-image: radial-gradient(rgba(244, 239, 228, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.trace-path {
+  background-image: linear-gradient(#c17a45, #c17a45);
+  background-size: 4px 100%;
+  background-repeat: no-repeat;
+  background-position: 27px 0;
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(125, 255, 179, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 18px 6px rgba(125, 255, 179, 0.35);
+    transform: scale(1.06);
+  }
+}
+
+@keyframes correct-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.led-on {
+  animation: led-pulse 1.2s ease-in-out infinite;
+}
+
+.correct-pop {
+  animation: correct-pop 280ms ease-out;
+}
+
+:focus-visible {
+  outline: 3px solid #e0a15a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-on,
+  .correct-pop {
+    animation: none;
+  }
+}
