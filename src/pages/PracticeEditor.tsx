@@ -126,7 +126,7 @@ export function PracticeEditor() {
             type="button"
             disabled={item !== 'main' && !extrasUnlocked}
             onClick={() => switchVariant(item)}
-            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-ink' : 'bg-white text-ink shadow-[0_6px_0_#e0b24a]'}`}
+            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-[#1a120c]' : 'bg-panel text-ink shadow-[0_6px_0_#08101f]'}`}
           >
             {item === 'main' ? 'Main prompt' : item === 'remix' ? 'Remix' : 'Debug it'}
           </button>
@@ -146,14 +146,14 @@ export function PracticeEditor() {
       <div className="grid gap-2 sm:grid-cols-2">
         <button
           type="button"
-          className="toy-btn toy-btn-sky min-h-12 bg-sky text-white"
+          className="toy-btn toy-btn-sky min-h-12 bg-sky text-[#0c1428]"
           onClick={() => setHintLevel((level) => Math.min(3, level + 1))}
         >
           Hint {Math.min(3, hintLevel + 1)}
         </button>
         <button
           type="button"
-          className="toy-btn min-h-12 bg-copper text-ink"
+          className="toy-btn min-h-12 bg-copper text-[#1a120c]"
           onClick={() => runCheck(currentPack.rules)}
         >
           Check sketch
@@ -183,7 +183,7 @@ export function PracticeEditor() {
       {attempted ? (
         <button
           type="button"
-          className="toy-btn toy-btn-sky min-h-12 w-full bg-sky text-white"
+          className="toy-btn toy-btn-sky min-h-12 w-full bg-sky text-[#0c1428]"
           onClick={() => {
             setShowSolution(true)
             setExtrasUnlocked(true)
@@ -209,10 +209,10 @@ export function PracticeEditor() {
           </ul>
           {variant === 'main' ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className="toy-btn toy-btn-sky min-h-12 bg-sky text-white" onClick={() => switchVariant('remix')}>
+              <button type="button" className="toy-btn toy-btn-sky min-h-12 bg-sky text-[#0c1428]" onClick={() => switchVariant('remix')}>
                 Try the Remix
               </button>
-              <button type="button" className="toy-btn min-h-12 bg-copper text-ink" onClick={() => switchVariant('debug')}>
+              <button type="button" className="toy-btn min-h-12 bg-copper text-[#1a120c]" onClick={() => switchVariant('debug')}>
                 Try Debug it
               </button>
             </div>

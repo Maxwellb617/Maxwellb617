@@ -48,7 +48,7 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
       <div className="mb-4 flex items-center gap-4">
         <div
           className={`h-14 w-14 rounded-full border-4 ${
-            ledOn ? 'led-on border-copper bg-amber' : 'border-line bg-[#d7ecff]'
+            ledOn ? 'led-on border-copper bg-amber' : 'border-line bg-board-2'
           }`}
           aria-hidden="true"
         />
@@ -61,8 +61,8 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
           </p>
         </div>
       </div>
-      <div className="rounded-3xl border-4 border-sky bg-lcd p-3 font-mono text-xs leading-6 text-[#ffe08a]">
-        <p className="mb-1 text-[#5ed0ff]">Fake Serial Monitor</p>
+      <div className="rounded-3xl border-4 border-sky bg-lcd p-3 font-mono text-sm leading-6 text-[#ffe08a]">
+        <p className="mb-1 text-sky">Fake Serial Monitor</p>
         {lines.map((line, index) => (
           <p key={`${line}-${index}`}>{line}</p>
         ))}

@@ -76,13 +76,13 @@ export function LessonPlayer() {
           <p className="leading-7">{lesson.intro}</p>
           {lesson.analogy ? <p className="toy-card p-4 text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
           {lesson.laterSkillNote ? (
-            <p className="rounded-[28px] border-4 border-amber bg-[#fff1c9] p-4 text-sm shadow-[0_8px_0_#e0b24a]">{lesson.laterSkillNote}</p>
+            <p className="rounded-[28px] border-4 border-amber bg-[#2a2414] p-4 text-sm text-ink shadow-[0_8px_0_#08101f]">{lesson.laterSkillNote}</p>
           ) : null}
           {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} /> : null}
           {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
           <button
             type="button"
-            className="toy-btn min-h-12 w-full bg-copper text-lg text-ink"
+            className="toy-btn min-h-12 w-full bg-copper text-lg text-[#1a120c]"
             onClick={() => setStarted(true)}
           >
             Start exercises
@@ -95,7 +95,7 @@ export function LessonPlayer() {
             <button
               id="trace-lesson-actions"
               type="button"
-              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-white"
+              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-[#0c1428]"
               onClick={goNext}
             >
               {lastCorrect ? 'Continue' : 'Continue after reading the explanation'}

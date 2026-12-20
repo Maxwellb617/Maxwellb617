@@ -13,7 +13,7 @@ export function ProgressView() {
           <p className="text-sm text-muted">XP</p>
           <p className="text-4xl">{progress.xp}</p>
         </div>
-        <div className="toy-card bg-[#d7ecff] p-4">
+        <div className="toy-card bg-[#1c3a5c] p-4">
           <p className="text-sm text-muted">Daily streak</p>
           <p className="text-4xl">{progress.streak}</p>
         </div>

@@ -17,20 +17,20 @@ export function HomePath() {
           Unit 1 is open. Later units stay locked until a future slice. Your Inland Uno can wait on the desk.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
-          <div className="rounded-3xl bg-board-2 p-3 shadow-[0_5px_0_#e0b24a]">
+          <div className="rounded-3xl bg-board-2 p-3 shadow-[0_5px_0_#08101f]">
             <p className="text-muted">XP</p>
             <p className="text-2xl">{progress.xp}</p>
           </div>
-          <div className="rounded-3xl bg-[#d7ecff] p-3 shadow-[0_5px_0_#8bb8ef]">
+          <div className="rounded-3xl bg-[#1c3a5c] p-3 shadow-[0_5px_0_#08101f]">
             <p className="text-muted">Streak</p>
             <p className="text-2xl">{progress.streak}d</p>
           </div>
-          <div className="rounded-3xl bg-[#ffe0d2] p-3 shadow-[0_5px_0_#f0a888]">
+          <div className="rounded-3xl bg-[#3a2418] p-3 shadow-[0_5px_0_#08101f]">
             <p className="text-muted">Unit 1</p>
             <p className="text-2xl">{Math.round(ratio * 100)}%</p>
           </div>
         </div>
-        <div className="mt-4 h-5 overflow-hidden rounded-full border-4 border-line bg-white">
+        <div className="mt-4 h-5 overflow-hidden rounded-full border-4 border-line bg-board">
           <div
             className="h-full rounded-full bg-copper"
             style={{ width: `${Math.max(8, Math.round(ratio * 100))}%` }}
@@ -54,7 +54,7 @@ export function HomePath() {
           const body = (
             <div
               className={`toy-card ml-12 p-4 ${
-                locked ? 'opacity-80' : current ? 'border-copper shadow-[0_8px_0_#c2410c]' : ''
+                locked ? 'toy-card-locked' : current ? 'toy-card-current' : ''
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -66,9 +66,9 @@ export function HomePath() {
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-extrabold ${
                     completed
-                      ? 'bg-led text-white'
+                      ? 'bg-led text-[#0c1428]'
                       : current
-                        ? 'bg-copper text-ink'
+                        ? 'bg-copper text-[#1a120c]'
                         : 'bg-board-2 text-ink'
                   }`}
                 >
@@ -86,7 +86,7 @@ export function HomePath() {
                     ? 'border-led bg-led'
                     : current
                       ? 'bead-bounce border-copper bg-amber'
-                      : 'border-line bg-white'
+                      : 'border-line bg-panel'
                 }`}
                 aria-hidden="true"
               />

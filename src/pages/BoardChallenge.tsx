@@ -47,7 +47,7 @@ export function BoardChallenge() {
       {locked && !correct ? (
         <button
           type="button"
-          className="toy-btn min-h-12 w-full bg-copper text-ink"
+          className="toy-btn min-h-12 w-full bg-copper text-[#1a120c]"
           onClick={() => {
             setLocked(false)
             setCorrect(false)
