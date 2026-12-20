@@ -20,7 +20,7 @@ export function BoardChallenge() {
       <Link to="/unit/1" className="inline-flex min-h-11 items-center text-sm text-copper-2">
         ← Unit 1
       </Link>
-      <h2 className="text-3xl font-bold">{BOARD_CHALLENGE.title}</h2>
+      <h2 className="page-title">{BOARD_CHALLENGE.title}</h2>
       <p className="toy-card p-4 text-sm">Wiring: {BOARD_CHALLENGE.wiring}</p>
       <p className="text-sm text-muted">{BOARD_CHALLENGE.note}</p>
       <CodeBlock code={BOARD_CHALLENGE.sketch} caption="Reading example. Later LED skills are labeled in the matches." />

@@ -7,7 +7,7 @@ export function ProgressView() {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-4xl">Progress</h2>
+      <h2 className="page-title">Progress</h2>
       <div className="grid grid-cols-2 gap-3">
         <div className="toy-card bg-board-2 p-4">
           <p className="text-sm text-muted">XP</p>

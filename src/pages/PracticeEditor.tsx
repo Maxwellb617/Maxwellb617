@@ -117,7 +117,7 @@ export function PracticeEditor() {
         ← Unit 1
       </Link>
       <p className="text-sm uppercase tracking-wide text-muted">{currentPrompt.level} practice</p>
-      <h2 className="text-3xl font-bold">{currentPack.title}</h2>
+      <h2 className="page-title">{currentPack.title}</h2>
       <p className="leading-7">{currentPack.task}</p>
       <p className="toy-card p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
       <SimulatorTryLink link={SIMULATORS.starter} />

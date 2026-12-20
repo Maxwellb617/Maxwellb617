@@ -5,7 +5,7 @@
    Original palette. Not a clone of other learning apps. */
 @theme {
   --font-sans: "Nunito", "Segoe UI", sans-serif;
-  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-display: "Nunito", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-board: #0c1428;
   --color-board-2: #1a2744;
@@ -40,7 +40,9 @@ body {
     #0c1428;
   color: #f6f1e6;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 h1,
@@ -48,7 +50,10 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 /* Breadboard holes on a dark card. */
@@ -83,9 +88,22 @@ h3 {
   opacity: 0.92;
 }
 
+.page-title {
+  max-width: 100%;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .page-title {
+    font-size: 1.9rem;
+  }
+}
+
 .toy-btn {
   border-radius: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 6px 0 #b34712;
   transition:
     transform 90ms ease,

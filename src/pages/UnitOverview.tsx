@@ -13,7 +13,7 @@ export function UnitOverview() {
       </Link>
       <section className="toy-card p-5">
         <p className="text-sm text-copper-2">Unit 1</p>
-        <h2 className="text-3xl font-bold">Sketch structure</h2>
+        <h2 className="page-title">Sketch structure</h2>
         <p className="mt-2 text-muted">
           Learn setup(), loop(), comments, braces, and semicolons. Short lessons, then writing practice, then a read-only board challenge.
         </p>

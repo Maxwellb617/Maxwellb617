@@ -71,7 +71,7 @@ export function LessonPlayer() {
       <p className="text-sm text-muted">
         {lesson.minutes} min · {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : 'Intro'}
       </p>
-      <h2 className="text-3xl font-bold">{lesson.title}</h2>
+      <h2 className="page-title">{lesson.title}</h2>
 
       {!started ? (
         <div className="space-y-4">

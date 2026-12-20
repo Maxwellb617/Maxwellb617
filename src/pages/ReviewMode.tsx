@@ -7,7 +7,7 @@ export function ReviewMode() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-3xl font-bold">Review</h2>
+      <h2 className="page-title">Review</h2>
       <p className="text-muted">Wrong answers stay here until you get them right.</p>
       {progress.wrongItems.length === 0 ? (
         <p className="toy-card p-4">Nothing to review. Miss a question or a practice check, and it will land here.</p>

@@ -11,8 +11,8 @@ export function HomePath() {
   return (
     <div>
       <section className="toy-card board-holes mb-6 p-5">
-        <p className="text-sm font-extrabold text-copper-2">Maxwell’s bench</p>
-        <h2 className="mt-1 text-4xl">Follow the jumper path</h2>
+        <p className="text-sm font-semibold text-copper-2">Maxwell’s bench</p>
+        <h2 className="page-title mt-1">Follow the jumper path</h2>
         <p className="mt-2 text-muted">
           Unit 1 is open. Later units stay locked until a future slice. Your Inland Uno can wait on the desk.
         </p>
@@ -59,12 +59,12 @@ export function HomePath() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wide text-muted">Unit {unit.id}</p>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-muted">Unit {unit.id}</p>
                   <h3 className="text-2xl">{unit.title}</h3>
                   <p className="mt-1 text-sm text-muted">{unit.blurb}</p>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
                     completed
                       ? 'bg-led text-[#0c1428]'
                       : current
