@@ -14,6 +14,7 @@ export const EMPTY_PROGRESS: ProgressState = {
   completedExerciseIds: [],
   completedPracticeIds: [],
   completedChallenge: false,
+  completedCircuitChallenge: false,
   wrongItems: [],
   attempts: [],
   badges: [],
@@ -133,6 +134,17 @@ export function completeChallenge(state: ProgressState): ProgressState {
       },
       30,
     ),
+  )
+}
+
+export function completeCircuitChallenge(state: ProgressState): ProgressState {
+  if (state.completedCircuitChallenge) return touchStreak(state)
+  return addXp(
+    {
+      ...state,
+      completedCircuitChallenge: true,
+    },
+    30,
   )
 }
 
