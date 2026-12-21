@@ -71,8 +71,8 @@ export function LessonPlayer() {
   }
 
   return (
-    <div className="lesson-screen mx-auto w-full max-w-3xl">
-      <header className="lesson-header flex shrink-0 items-center gap-3 px-3 py-2">
+    <div className="lesson-screen mx-auto w-full max-w-[680px]">
+      <header className="lesson-header flex shrink-0 items-center gap-3 px-5 py-2">
         <button
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
@@ -97,41 +97,44 @@ export function LessonPlayer() {
       </header>
 
       <div className="lesson-body">
-        <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
-          {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
-        </p>
-        <h2 className={started ? 'lesson-exercise-title text-sm font-semibold leading-5 text-muted' : 'lesson-intro-title text-2xl font-bold leading-8'}>
-          {lesson.title}
-        </h2>
+        <div className="lesson-scrim" aria-hidden="true" />
+        <div className="lesson-stage">
+          <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
+            {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
+          </p>
+          <h2 className={started ? 'lesson-exercise-title text-sm font-semibold leading-5 text-muted' : 'lesson-intro-title text-2xl font-bold leading-8'}>
+            {lesson.title}
+          </h2>
 
-        {!started ? (
-          <div className="mt-3 space-y-3">
-            <p className="lesson-intro text-base leading-7">{lesson.intro}</p>
-            {lesson.analogy ? (
-              <p className="lesson-note text-sm leading-6 text-muted">
-                <span className="font-semibold text-copper-2">Designer note. </span>
-                {lesson.analogy}
-              </p>
-            ) : null}
-            {lesson.laterSkillNote ? (
-              <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
-            ) : null}
-            {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
-            {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
-            <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
-          </div>
-        ) : exercise ? (
-          <div className="lesson-exercise mt-2">
-            <ExerciseView
-              key={exercise.id}
-              exercise={exercise}
-              lessonMode
-              onResolved={handleResolved}
-              onContinue={goNext}
-              dock={dock}
-            />
-          </div>
-        ) : null}
+          {!started ? (
+            <div className="mt-6 space-y-3">
+              <p className="lesson-intro text-base leading-7">{lesson.intro}</p>
+              {lesson.analogy ? (
+                <p className="lesson-note text-sm leading-6 text-muted">
+                  <span className="font-semibold text-copper-2">Designer note. </span>
+                  {lesson.analogy}
+                </p>
+              ) : null}
+              {lesson.laterSkillNote ? (
+                <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
+              ) : null}
+              {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
+              {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+              <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
+            </div>
+          ) : exercise ? (
+            <div className="lesson-exercise">
+              <ExerciseView
+                key={exercise.id}
+                exercise={exercise}
+                lessonMode
+                onResolved={handleResolved}
+                onContinue={goNext}
+                dock={dock}
+              />
+            </div>
+          ) : null}
+        </div>
       </div>
 
       {!started ? (

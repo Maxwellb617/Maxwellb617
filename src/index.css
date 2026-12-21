@@ -37,39 +37,155 @@ body,
 }
 
 .lesson-screen {
+  position: relative;
   display: flex;
   height: 100dvh;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .lesson-body {
+  position: relative;
+  display: flex;
   min-height: 0;
   flex: 1;
+  flex-direction: column;
   overflow-y: auto;
-  padding: 0.5rem 0.75rem 0.35rem;
+  padding: 16px 20px 16px;
+}
+
+.lesson-stage {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.lesson-kicker {
+  margin-bottom: 8px;
+}
+
+.lesson-exercise {
+  padding-top: 24px;
+}
+
+.lesson-exercise-title {
+  margin-bottom: 8px;
 }
 
 .lesson-dock {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   flex-shrink: 0;
-  border-top: 3px solid #3d547c;
+  border-top: 1px solid #3d547c;
   background: #0c1428;
-  padding: 0.4rem 0.75rem 0.5rem;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+}
+
+.lesson-sheet,
+.lesson-sheet-closed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .lesson-sheet {
-  display: flex;
-  max-height: 34dvh;
-  flex-direction: column;
-  gap: 0.3rem;
+  max-height: min(42dvh, 280px);
 }
 
-.lesson-has-feedback .lesson-body {
-  padding-top: 0.2rem;
-  padding-bottom: 0;
+.lesson-has-feedback .lesson-dock {
+  border-top: 0;
+  border-radius: 16px 16px 0 0;
+  animation: lesson-sheet-up 250ms ease-out;
+}
+
+.lesson-tone-correct .lesson-dock {
+  background: #12352f;
+}
+
+.lesson-tone-near .lesson-dock {
+  background: #2a2414;
+}
+
+.lesson-tone-wrong .lesson-dock {
+  background: #2a1c22;
+}
+
+.lesson-scrim {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  height: 100%;
+  margin: -16px -20px -100%;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+
+.lesson-has-feedback .lesson-scrim {
+  opacity: 1;
+}
+
+.lesson-answer-lit {
+  position: relative;
+  z-index: 3;
+}
+
+.lesson-choice-correct {
+  border-color: #2ec9a8;
+  background: #12352f;
+  box-shadow: 0 4px 0 #0d5c4e;
+}
+
+.lesson-choice-near {
+  border-color: #ffc14a;
+  background: #2a2414;
+  box-shadow: 0 4px 0 #8a6230;
+}
+
+.lesson-choice-wrong {
+  border-color: #ff6d80;
+  background: #2a1c22;
+  box-shadow: 0 4px 0 #6d4048;
+}
+
+.lesson-answer-icon {
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+.lesson-sheet-heading {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.lesson-sheet-explain {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@keyframes lesson-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lesson-sheet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .lesson-has-feedback h2 {
@@ -85,22 +201,24 @@ body,
 
 @media (max-height: 700px) {
   .lesson-header {
-    padding-top: 0.3rem;
-    padding-bottom: 0.3rem;
-  }
-  .lesson-dock {
-    padding-top: 0.3rem;
-    padding-bottom: 0.35rem;
-  }
-  .lesson-sheet {
-    gap: 0.2rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
   .lesson-body {
-    padding-top: 0.2rem;
-    padding-bottom: 0.25rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .lesson-scrim {
+    margin: -8px -20px -100%;
   }
   .lesson-exercise {
-    margin-top: 0.3rem;
+    padding-top: 16px;
+  }
+  .lesson-exercise-title {
+    margin-bottom: 8px;
+  }
+  .lesson-has-feedback .lesson-sheet {
+    gap: 8px;
   }
   .lesson-prompt {
     font-size: 0.95rem;
@@ -125,8 +243,8 @@ body,
   .lesson-has-feedback .lesson-kicker {
     display: none;
   }
-  .lesson-has-feedback .lesson-exercise {
-    margin-top: 0.15rem;
+  .lesson-has-feedback .lesson-exercise-title {
+    margin-bottom: 8px;
   }
   .lesson-has-feedback .lesson-code pre {
     padding-top: 0.2rem;
@@ -396,8 +514,22 @@ h3 {
   .answer-nudge,
   .answer-marker,
   .answer-correction,
-  .lesson-sheet {
+  .lesson-sheet,
+  .lesson-scrim,
+  .lesson-has-feedback .lesson-dock {
     animation: none;
     transition: none;
+  }
+
+  .lesson-has-feedback .lesson-dock {
+    animation: lesson-sheet-fade 250ms ease-out;
+  }
+
+  .lesson-scrim {
+    transition: opacity 250ms ease-out;
+  }
+
+  .lesson-has-feedback .lesson-scrim {
+    opacity: 1;
   }
 }
