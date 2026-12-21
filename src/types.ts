@@ -158,6 +158,7 @@ export interface ProgressState {
   completedExerciseIds: string[]
   completedPracticeIds: string[]
   completedChallenge: boolean
+  completedCircuitChallenge: boolean
   wrongItems: WrongItem[]
   attempts: PracticeAttempt[]
   badges: string[]

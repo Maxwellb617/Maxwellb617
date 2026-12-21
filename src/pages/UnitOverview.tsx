@@ -24,7 +24,9 @@ export function UnitOverview() {
         <p className="mt-2 text-muted">
           {unitNumber === 1
             ? 'Learn setup(), loop(), comments, braces, and semicolons. Short lessons, then writing practice, then a read-only board challenge.'
-            : 'Learn pinMode: INPUT listens, OUTPUT drives, and the pin job belongs in setup(). These lessons do not ask you to wire a breadboard LED.'}
+            : unitNumber === 3
+              ? 'Learn voltage, current, resistance, and a complete circuit. The hands-on challenge uses a 220 ohm or 330 ohm resistor. Never wire an LED from 5V to GND with no resistor.'
+              : 'Learn pinMode, digitalWrite HIGH and LOW, and delay. Spot a missing pinMode and a commented-out line. The onboard LED already has a resistor on the board.'}
         </p>
         {unitNumber === 1 && unitDone ? (
           <p className="mt-3 font-semibold text-led">Unit badge earned: Sketch structure</p>
@@ -54,6 +56,22 @@ export function UnitOverview() {
           })}
         </div>
       </section>
+
+      {unitNumber === 3 ? (
+        <section>
+          <h3 className="mb-3 text-xl font-semibold">Hands-on challenge</h3>
+          <Link
+            to="/unit/3/challenge"
+            className="toy-card flex min-h-14 items-center justify-between px-4 py-3"
+          >
+            <span>
+              <span className="block text-xs text-muted">Use your parts</span>
+              <span className="font-medium">Build one complete LED circuit</span>
+            </span>
+            <span className="text-sm text-copper-2">{progress.completedCircuitChallenge ? 'Done' : 'Open'}</span>
+          </Link>
+        </section>
+      ) : null}
 
       {unitNumber === 1 ? (
         <>
