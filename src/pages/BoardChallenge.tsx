@@ -7,13 +7,15 @@ import { SimulationPreview } from '../components/SimulationPreview.tsx'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { BOARD_CHALLENGE } from '../data/boardChallenge.ts'
 import { SIMULATORS } from '../data/simulators.ts'
+import type { AnswerGrade } from '../lib/answerGrade.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 export function BoardChallenge() {
   const { markChallenge, markExercise } = useProgress()
   const [locked, setLocked] = useState(false)
-  const [correct, setCorrect] = useState(false)
+  const [grade, setGrade] = useState<AnswerGrade | null>(null)
   const [round, setRound] = useState(0)
+  const correct = grade?.tone === 'correct'
 
   return (
     <div className="space-y-4">
@@ -30,30 +32,33 @@ export function BoardChallenge() {
         key={round}
         pairs={BOARD_CHALLENGE.pairs}
         locked={locked}
-        onFinish={(ok) => {
-          setLocked(true)
-          setCorrect(ok)
+        onFinish={(next) => {
+          setGrade(next)
+          const ok = next.tone === 'correct'
+          setLocked(ok)
           markExercise(BOARD_CHALLENGE.id, BOARD_CHALLENGE.title, 'board-challenge', ok)
           if (ok) markChallenge()
         }}
       />
-      {locked ? (
+      {grade ? (
         <FeedbackPanel
           correct={correct}
+          tone={grade.tone}
+          message={grade.message}
           explanation={
             correct
               ? 'You matched the sketch without wiring anything. That is the Unit 1 board challenge.'
-              : 'One or more matches are off. Read each line again: comments, setup, loop, then the later LED lines.'
+              : 'Read each line again: comments, setup, loop, then the later LED lines.'
           }
         />
       ) : null}
-      {locked && !correct ? (
+      {grade && !correct ? (
         <button
           type="button"
           className="toy-btn min-h-12 w-full bg-copper text-[#1a120c]"
           onClick={() => {
             setLocked(false)
-            setCorrect(false)
+            setGrade(null)
             setRound((value) => value + 1)
           }}
         >
