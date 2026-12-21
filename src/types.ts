@@ -78,6 +78,7 @@ export interface Lesson {
   exampleCaption?: string
   preview?: PreviewKind
   laterSkillNote?: string
+  partIds?: string[]
   exercises: Exercise[]
 }
 

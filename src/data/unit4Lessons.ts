@@ -45,6 +45,7 @@ void loop() {
 }
 `,
     exampleCaption: 'HIGH and LOW only drive the pin after pinMode has set it as OUTPUT.',
+    partIds: ['led', 'uno'],
     exercises: [
       {
         id: 'u4-mc-high',
