@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
+import { AnswerMarker } from '../components/AnswerMarker.tsx'
 import { CodeEditor } from '../components/CodeEditor.tsx'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { SIMULATORS } from '../data/simulators.ts'
 import { getPractice } from '../data/unit1Practice.ts'
+import { nudgeHaptic, prefersReducedMotion, type AnswerTone } from '../lib/answerGrade.ts'
 import { checkSketch } from '../lib/checks.ts'
 import { formatDuration } from '../lib/dates.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
@@ -55,6 +57,10 @@ export function PracticeEditor() {
   const [hintLevel, setHintLevel] = useState(0)
   const [attempted, setAttempted] = useState(false)
   const [result, setResult] = useState<CheckResult | null>(null)
+  const [tone, setTone] = useState<AnswerTone | null>(null)
+  const [nudging, setNudging] = useState(false)
+  const [fixNote, setFixNote] = useState<string | null>(null)
+  const [nameMiss, setNameMiss] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
   const [extrasUnlocked, setExtrasUnlocked] = useState(false)
 
@@ -64,6 +70,10 @@ export function PracticeEditor() {
     setHintLevel(0)
     setAttempted(false)
     setResult(null)
+    setTone(null)
+    setNudging(false)
+    setFixNote(null)
+    setNameMiss(false)
     setShowSolution(false)
     setExtrasUnlocked(false)
   }, [promptId, prompt?.starter])
@@ -87,13 +97,37 @@ export function PracticeEditor() {
     setHintLevel(0)
     setAttempted(false)
     setResult(null)
+    setTone(null)
+    setNudging(false)
+    setFixNote(null)
+    setNameMiss(false)
     setShowSolution(false)
   }
 
   function runCheck(rules: CheckRules) {
     const checked = checkSketch(code, rules)
+    const spacedSetup = /void\s+set\s+up\s*\(/i.test(code)
+    const capitalSetup = /void\s+Setup\s*\(/.test(code)
+    const fails = checked.messages.filter((message) => !message.ok).length
+    const nextTone: AnswerTone = checked.passed ? 'correct' : spacedSetup || capitalSetup || fails === 1 ? 'near' : 'wrong'
     setResult(checked)
+    setTone(nextTone)
     setAttempted(true)
+    setFixNote(null)
+    setNameMiss(spacedSetup || capitalSetup)
+    if (nextTone !== 'correct') {
+      nudgeHaptic()
+      if (!prefersReducedMotion()) {
+        setNudging(true)
+        window.setTimeout(() => setNudging(false), 360)
+      }
+      if ((spacedSetup || capitalSetup) && !prefersReducedMotion()) {
+        window.setTimeout(() => {
+          setCode((current) => current.replace(/void\s+set\s+up\s*\(/gi, 'void setup(').replace(/void\s+Setup\s*\(/g, 'void setup('))
+          setFixNote('Try this: setup')
+        }, 380)
+      }
+    }
     saveAttempt(
       {
         id: `${currentPrompt.id}-${variant}-${Date.now()}`,
@@ -139,12 +173,14 @@ export function PracticeEditor() {
         <p className="text-sm text-muted">Remix and Debug it unlock after you try the main prompt and can open the solution.</p>
       ) : null}
 
-      <CodeEditor
-        key={`${currentPrompt.id}-${variant}`}
-        label="Your sketch"
-        value={code}
-        onChange={setCode}
-      />
+      <div className={nudging ? 'answer-nudge' : ''}>
+        <CodeEditor
+          key={`${currentPrompt.id}-${variant}`}
+          label="Your sketch"
+          value={code}
+          onChange={setCode}
+        />
+      </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
         <button
@@ -173,11 +209,41 @@ export function PracticeEditor() {
       ) : null}
 
       {result ? (
-        <section className="toy-card space-y-2 p-4" aria-live="polite">
-          <h3 className="font-semibold">{result.passed ? 'Ready to test on your board' : 'Checks found a few snags'}</h3>
+        <section
+          className={`space-y-2 rounded-[28px] border-4 p-4 ${
+            tone === 'correct'
+              ? 'border-led bg-[#12352f]'
+              : tone === 'near'
+                ? 'border-amber bg-[#2a2414]'
+                : 'border-[#c98993] bg-[#2a1c22]'
+          }`}
+          aria-live="polite"
+          data-answer-tone={tone ?? undefined}
+        >
+          <h3 className="font-semibold">
+            {tone === 'correct'
+              ? 'Ready to test on your board'
+              : tone === 'near'
+                ? nameMiss
+                  ? "Almost! Code names can't have spaces."
+                  : 'Almost! One check is still off.'
+                : 'Not quite yet. Have another look and try again.'}
+          </h3>
+          {nameMiss ? (
+            <AnswerMarker
+              grade={{
+                tone: 'near',
+                message: '',
+                shown: 'set up',
+                markStart: 3,
+                markEnd: 4,
+              }}
+            />
+          ) : null}
+          {fixNote ? <p className="answer-correction font-mono text-sm text-amber">{fixNote}</p> : null}
           {result.messages.map((message) => (
             <p key={message.text} className="text-sm">
-              {message.ok ? 'Pass:' : 'Fix:'} {message.text}
+              {message.ok ? 'Pass:' : 'Look here:'} {message.text}
             </p>
           ))}
         </section>

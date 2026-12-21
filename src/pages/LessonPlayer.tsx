@@ -46,10 +46,18 @@ export function LessonPlayer() {
 
   function handleResolved(correct: boolean) {
     if (!exercise || !lesson) return
-    setResolved(true)
-    setLastCorrect(correct)
     markExercise(exercise.id, exercise.prompt, lesson.id, correct)
-    // Keep the check button and the new feedback above the bottom nav.
+    // A miss keeps Check answer available so the learner can try again.
+    if (!correct) {
+      setResolved(false)
+      requestAnimationFrame(() => {
+        document.querySelector('[role="status"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      })
+      return
+    }
+    setResolved(true)
+    setLastCorrect(true)
+    // Keep the continue button and the new feedback above the bottom nav.
     requestAnimationFrame(() => {
       document.getElementById('trace-lesson-actions')?.scrollIntoView({ block: 'end', behavior: 'smooth' })
     })
