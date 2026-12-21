@@ -1,9 +1,19 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 // Shared chrome: name, XP, streak, and the three main places to go.
 export function AppShell() {
   const { progress } = useProgress()
+  const { pathname } = useLocation()
+  const lessonFocus = /\/unit\/\d+\/lesson\//.test(pathname)
+
+  if (lessonFocus) {
+    return (
+      <div className="lesson-focus-root">
+        <Outlet />
+      </div>
+    )
+  }
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `toy-btn flex min-h-12 flex-1 items-center justify-center px-3 text-base ${
