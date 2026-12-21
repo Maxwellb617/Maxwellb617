@@ -32,7 +32,11 @@ function useMissMotion(grade: AnswerGrade | null, round: number) {
   useEffect(() => {
     const screen = document.querySelector('.lesson-screen')
     screen?.classList.toggle('lesson-has-feedback', Boolean(grade))
-    return () => screen?.classList.remove('lesson-has-feedback')
+    screen?.classList.remove('lesson-tone-correct', 'lesson-tone-near', 'lesson-tone-wrong')
+    if (grade) screen?.classList.add(`lesson-tone-${grade.tone}`)
+    return () => {
+      screen?.classList.remove('lesson-has-feedback', 'lesson-tone-correct', 'lesson-tone-near', 'lesson-tone-wrong')
+    }
   }, [grade])
 
   useEffect(() => {
@@ -116,12 +120,14 @@ export function ExerciseView({
 
   const shared = { locked, grade, nudging, showCorrection, lessonMode, onFinish: finish, onCheck: setCheck }
 
+  const sheetKind = grade ? (grade.tone === 'correct' ? 'correct' : grade.tone === 'near' ? 'near' : 'wrong') : null
   const dockPanel = (
-    <div className={grade ? 'lesson-sheet' : ''}>
+    <div className={grade ? `lesson-sheet lesson-sheet-${sheetKind}` : 'lesson-sheet-closed'}>
       {grade ? (
         <div className="lesson-sheet-copy">
           <FeedbackPanel
             compact
+            bare
             correct={grade.tone === 'correct'}
             tone={grade.tone}
             message={grade.message}
@@ -133,13 +139,13 @@ export function ExerciseView({
         <button
           id="trace-lesson-actions"
           type="button"
-          className="toy-btn toy-btn-teal min-h-11 w-full bg-led text-base text-[#0c1428]"
+          className="toy-btn toy-btn-teal min-h-12 w-full bg-led text-base text-[#0c1428]"
           onClick={onContinue}
         >
           Continue
         </button>
       ) : grade ? (
-        <button type="button" className="toy-btn min-h-11 w-full bg-copper text-base text-[#1a120c]" onClick={tryAgain}>
+        <button type="button" className="toy-btn min-h-12 w-full bg-copper text-base text-[#1a120c]" onClick={tryAgain}>
           Try again
         </button>
       ) : (
@@ -224,28 +230,30 @@ function ChoiceExercise({
   useCheckRegistration(lessonMode, onCheck, 'Check answer', !picked || locked, run)
 
   return (
-    <div className={lessonMode ? 'lesson-choices space-y-1.5' : 'space-y-2'}>
+    <div className={lessonMode ? 'lesson-choices' : 'space-y-2'}>
       {exercise.code ? <CodeBlock code={exercise.code} compact={lessonMode} /> : null}
       {exercise.choices.map((choice) => {
         const selected = picked === choice.id
         const missed = Boolean(grade && grade.tone !== 'correct' && selected)
+        const hit = Boolean(grade?.tone === 'correct' && selected)
+        const state = hit ? 'lesson-choice-correct lesson-answer-lit' : missed ? `${grade?.tone === 'near' ? 'lesson-choice-near' : 'lesson-choice-wrong'} lesson-answer-lit` : selected && !grade ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
         return (
           <button
             key={choice.id}
             type="button"
             disabled={locked}
             onClick={() => setPicked(choice.id)}
-            className={`w-full rounded-2xl border-2 px-3 text-left ${lessonMode ? 'lesson-choice min-h-10 py-1.5 text-sm' : 'min-h-12 border-4 py-3'} ${
-              selected ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
-            } ${missed && nudging ? 'answer-nudge' : ''}`}
+            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 text-left ${lessonMode ? 'lesson-choice text-sm' : 'min-h-12 border-4 py-3'} ${state} ${missed && nudging ? 'answer-nudge' : ''}`}
           >
             {missed ? (
               <span className={`answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
                 {choice.label}
               </span>
             ) : (
-              choice.label
+              <span>{choice.label}</span>
             )}
+            {hit ? <span className="lesson-answer-icon" aria-hidden="true">✓</span> : null}
+            {missed ? <span className="lesson-answer-icon" aria-hidden="true">{grade?.tone === 'near' ? '!' : '✕'}</span> : null}
           </button>
         )
       })}
@@ -270,6 +278,8 @@ function InlineSnippet({
   locked,
   nudging,
   missed,
+  correct,
+  tone,
   onChange,
 }: {
   snippet: string
@@ -278,12 +288,32 @@ function InlineSnippet({
   locked: boolean
   nudging: boolean
   missed: boolean
+  correct: boolean
+  tone?: 'near' | 'wrong'
   onChange: (index: number, value: string) => void
 }) {
   const parts = snippet.split('___')
+  const missClass = tone === 'near' ? 'lesson-choice-near' : 'lesson-choice-wrong'
+  const preRef = useRef<HTMLPreElement>(null)
+  const [overflows, setOverflows] = useState(false)
+
+  useEffect(() => {
+    const pre = preRef.current
+    if (!pre) return
+    const sync = () => setOverflows(pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 2)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(pre)
+    pre.addEventListener('scroll', sync)
+    return () => {
+      observer.disconnect()
+      pre.removeEventListener('scroll', sync)
+    }
+  }, [snippet, values])
+
   return (
-    <figure className="overflow-hidden rounded-2xl border-2 border-sky bg-lcd">
-      <pre className="overflow-x-auto whitespace-pre-wrap p-2.5 font-mono text-[13px] leading-6 text-lcd-ink">
+    <figure className={`code-frame overflow-hidden rounded-2xl border-2 bg-lcd ${overflows ? 'code-overflows' : ''} ${correct ? 'lesson-answer-lit lesson-choice-correct' : missed ? `lesson-answer-lit ${missClass}` : 'border-sky'}`}>
+      <pre ref={preRef} className="code-scroll p-2.5 font-mono leading-6 text-lcd-ink">
         {parts.map((part, index) => (
           <span key={`${part}-${index}`}>
             <code dangerouslySetInnerHTML={{ __html: highlightArduino(part) }} />
@@ -294,14 +324,16 @@ function InlineSnippet({
                 disabled={locked}
                 size={Math.max(answers[index]?.length ?? 4, values[index]?.length ?? 0, 2) + 1}
                 onChange={(event) => onChange(index, event.target.value)}
-                className={`mx-0.5 inline-block rounded-md border-2 border-amber bg-[#132038] px-1 py-0.5 font-mono text-sm text-ink caret-amber ${
-                  missed && nudging ? 'answer-nudge' : ''
-                }`}
-                style={{ width: `${Math.max(answers[index]?.length ?? 4, values[index]?.length ?? 0, 3) + 2}ch` }}
+                className={`lesson-blank mx-0.5 inline-block rounded-md border-2 px-1 py-0.5 font-mono text-ink caret-amber ${
+                  correct ? 'lesson-choice-correct' : missed ? missClass : 'border-amber bg-[#132038]'
+                } ${missed && nudging ? 'answer-nudge' : ''}`}
+                style={{ width: `max(2.75rem, ${Math.max(answers[index]?.length ?? 4, values[index]?.length ?? 0, 3) + 2}ch)` }}
               />
             ) : null}
           </span>
         ))}
+        {correct ? <span className="lesson-answer-icon ml-2" aria-hidden="true">✓</span> : null}
+        {missed ? <span className="lesson-answer-icon ml-2" aria-hidden="true">{tone === 'near' ? '!' : '✕'}</span> : null}
       </pre>
     </figure>
   )
@@ -346,6 +378,8 @@ function FillExercise({
           locked={locked}
           nudging={nudging}
           missed={Boolean(grade && grade.tone !== 'correct')}
+          correct={grade?.tone === 'correct'}
+          tone={grade?.tone === 'near' ? 'near' : grade?.tone === 'wrong' ? 'wrong' : undefined}
           onChange={(index, value) => {
             const next = [...values]
             next[index] = value
@@ -431,7 +465,7 @@ function ReorderExercise({
   const firstOff = grade && grade.tone !== 'correct' ? lines.findIndex((line, index) => line !== exercise.lines[index]) : -1
 
   return (
-    <div className="space-y-1.5">
+    <div className={`space-y-2 ${grade ? 'lesson-answer-lit' : ''}`}>
       {lines.map((line, index) => (
         <div
           key={`${line}-${index}`}
@@ -439,7 +473,7 @@ function ReorderExercise({
             index === firstOff ? (grade?.tone === 'near' ? 'border-amber' : 'border-[#c98993]') : 'border-line'
           } ${index === firstOff && nudging ? 'answer-nudge' : ''}`}
         >
-          <code className="flex-1 font-mono text-sm">
+          <code className="code-line-scroll min-w-0 flex-1 font-mono">
             {index === firstOff ? (
               <span className={`answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
                 {line || ' '}
@@ -448,10 +482,10 @@ function ReorderExercise({
               line || ' '
             )}
           </code>
-          <button type="button" className="toy-btn toy-btn-sky min-h-10 min-w-10 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
+          <button type="button" className="toy-btn toy-btn-sky lesson-tap min-w-11 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
             ↑
           </button>
-          <button type="button" className="toy-btn toy-btn-sky min-h-10 min-w-10 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
+          <button type="button" className="toy-btn toy-btn-sky lesson-tap min-w-11 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
             ↓
           </button>
         </div>
@@ -492,17 +526,25 @@ function SpotBugExercise({
             type="button"
             disabled={locked}
             onClick={() => setPicked(index)}
-            className={`min-h-9 w-full rounded-2xl border-2 px-3 py-1 text-left font-mono text-sm ${
-              picked === index ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
+            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 text-left font-mono ${
+              grade?.tone === 'correct' && picked === index
+                ? 'lesson-choice-correct lesson-answer-lit'
+                : missed
+                  ? `${grade?.tone === 'near' ? 'lesson-choice-near' : 'lesson-choice-wrong'} lesson-answer-lit`
+                  : picked === index && !grade
+                    ? 'toy-choice-on border-copper bg-panel-2'
+                    : 'toy-choice border-line bg-panel'
             } ${missed && nudging ? 'answer-nudge' : ''}`}
           >
             {missed ? (
-              <span className={`answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
+              <span className={`code-line-scroll min-w-0 flex-1 answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
                 {line || ' '}
               </span>
             ) : (
-              line || ' '
+              <span className="code-line-scroll min-w-0 flex-1">{line || ' '}</span>
             )}
+            {grade?.tone === 'correct' && picked === index ? <span className="lesson-answer-icon" aria-hidden="true">✓</span> : null}
+            {missed ? <span className="lesson-answer-icon" aria-hidden="true">{grade?.tone === 'near' ? '!' : '✕'}</span> : null}
           </button>
         )
       })}
@@ -549,7 +591,7 @@ function MatchExercise({
   const firstWrong = grade && grade.tone !== 'correct' ? exercise.pairs.find((pair) => map[pair.id] !== pair.behavior) : undefined
 
   return (
-    <div className={lessonMode ? 'grid grid-cols-2 gap-2' : 'space-y-4'}>
+    <div className={`${lessonMode ? 'lesson-match' : 'space-y-4'} ${grade ? 'lesson-answer-lit' : ''}`}>
       <div className="space-y-1.5">
         <p className="text-xs text-muted">1. Tap a line of code</p>
         {exercise.pairs.map((pair) => {
@@ -560,18 +602,18 @@ function MatchExercise({
               type="button"
               disabled={locked}
               onClick={() => setSelectedCode(pair.id)}
-              className={`w-full rounded-2xl border-2 py-1.5 text-left font-mono ${lessonMode ? 'min-h-10 px-2 text-xs' : 'min-h-12 border-4 px-3 text-sm'} ${
+              className={`lesson-tap w-full rounded-2xl border-2 py-2 text-left font-mono ${lessonMode ? 'px-2' : 'min-h-12 border-4 px-3'} ${
                 selectedCode === pair.id ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
               } ${missed && nudging ? 'answer-nudge' : ''}`}
             >
               {missed ? (
-                <span className={`answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
+                <span className={`code-line-scroll block answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
                   {pair.code}
                 </span>
               ) : (
-                pair.code
+                <span className="code-line-scroll block">{pair.code}</span>
               )}
-              {map[pair.id] ? <span className="mt-0.5 block truncate font-sans text-[11px] text-sky">Matched: {map[pair.id]}</span> : null}
+              {map[pair.id] ? <span className="mt-0.5 block truncate font-sans text-xs text-sky">Matched: {map[pair.id]}</span> : null}
             </button>
           )
         })}
@@ -584,8 +626,8 @@ function MatchExercise({
             type="button"
             disabled={locked || !selectedCode}
             onClick={() => chooseBehavior(behavior)}
-            className={`toy-choice w-full rounded-2xl border-2 border-line bg-board-2 px-2 py-1.5 text-left disabled:opacity-70 ${
-              lessonMode ? 'min-h-10 text-xs' : 'min-h-12 border-4 px-3 text-sm'
+            className={`toy-choice lesson-tap w-full rounded-2xl border-2 border-line bg-board-2 px-2 py-2 text-left text-sm disabled:opacity-70 ${
+              lessonMode ? '' : 'min-h-12 border-4 px-3'
             }`}
           >
             {behavior}

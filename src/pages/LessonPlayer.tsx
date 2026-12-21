@@ -38,7 +38,10 @@ export function LessonPlayer() {
   if (!lesson || !lessons.some((item) => item.id === lesson.id)) {
     return (
       <p className="p-4">
-        Lesson not found. <Link to={`/unit/${unitNumber}`}>Back to Unit {unitNumber}</Link>
+        Lesson not found.{' '}
+        <Link to={`/unit/${unitNumber}`} className="inline-flex min-h-11 items-center text-copper-2">
+          Back to Unit {unitNumber}
+        </Link>
       </p>
     )
   }
@@ -71,18 +74,18 @@ export function LessonPlayer() {
   }
 
   return (
-    <div className="lesson-screen mx-auto w-full max-w-3xl">
-      <header className="lesson-header flex shrink-0 items-center gap-3 px-3 py-2">
+    <div className="lesson-screen">
+      <header className="lesson-header flex shrink-0 items-center py-2">
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
+          className="lesson-close flex items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
           aria-label="Close lesson"
           onClick={() => navigate(`/unit/${unitNumber}`)}
         >
           ✕
         </button>
         <div
-          className="h-3 flex-1 overflow-hidden rounded-full bg-board-2"
+          className="lesson-progress h-3 overflow-hidden rounded-full bg-board-2"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={total}
@@ -91,40 +94,50 @@ export function LessonPlayer() {
         >
           <div className="h-full rounded-full bg-copper" style={{ width: `${Math.round(progressRatio * 100)}%` }} />
         </div>
-        <p className="min-w-12 text-right text-sm text-ink">
+        <p className="lesson-xp text-right text-sm text-ink">
           XP <strong>{progress.xp}</strong>
         </p>
       </header>
 
+      <div className="lesson-scrim" aria-hidden="true" />
       <div className="lesson-body">
-        <p className="lesson-kicker text-xs text-muted">
-          {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
-        </p>
-        <h2 className="text-base font-semibold leading-5">{lesson.title}</h2>
+        <div className="lesson-stage">
+          <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
+            {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
+          </p>
+          <h2 className={started ? 'lesson-exercise-title text-sm font-semibold leading-5 text-muted' : 'lesson-intro-title text-2xl font-bold leading-8'}>
+            {lesson.title}
+          </h2>
 
-        {!started ? (
-          <div className="mt-2 space-y-2">
-            <p className="text-sm leading-6">{lesson.intro}</p>
-            {lesson.analogy ? <p className="text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
-            {lesson.laterSkillNote ? (
-              <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm text-ink">{lesson.laterSkillNote}</p>
-            ) : null}
-            {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
-            {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
-            <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
-          </div>
-        ) : exercise ? (
-          <div className="lesson-exercise mt-2">
-            <ExerciseView
-              key={exercise.id}
-              exercise={exercise}
-              lessonMode
-              onResolved={handleResolved}
-              onContinue={goNext}
-              dock={dock}
-            />
-          </div>
-        ) : null}
+          {!started ? (
+            <div className="mt-6 space-y-3">
+              <p className="lesson-intro text-base leading-7">{lesson.intro}</p>
+              {lesson.analogy ? (
+                <p className="lesson-note text-sm leading-6 text-muted">
+                  <span className="font-semibold text-copper-2">Designer note. </span>
+                  {lesson.analogy}
+                </p>
+              ) : null}
+              {lesson.laterSkillNote ? (
+                <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
+              ) : null}
+              {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
+              {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+              <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
+            </div>
+          ) : exercise ? (
+            <div className="lesson-exercise">
+              <ExerciseView
+                key={exercise.id}
+                exercise={exercise}
+                lessonMode
+                onResolved={handleResolved}
+                onContinue={goNext}
+                dock={dock}
+              />
+            </div>
+          ) : null}
+        </div>
       </div>
 
       {!started ? (
