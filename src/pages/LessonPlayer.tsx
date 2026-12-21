@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { ExerciseView } from '../components/ExerciseView.tsx'
@@ -19,6 +19,17 @@ export function LessonPlayer() {
   const [index, setIndex] = useState(0)
   const [resolved, setResolved] = useState(false)
   const [dock, setDock] = useState<HTMLElement | null>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const body = bodyRef.current
+    if (!body) return
+    const sync = () => body.style.setProperty('--lesson-body-h', `${body.clientHeight}px`)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(body)
+    return () => observer.disconnect()
+  }, [lessonId])
 
   // The same player is reused when the route lesson changes, so start fresh.
   useEffect(() => {
@@ -38,7 +49,10 @@ export function LessonPlayer() {
   if (!lesson || !lessons.some((item) => item.id === lesson.id)) {
     return (
       <p className="p-4">
-        Lesson not found. <Link to={`/unit/${unitNumber}`}>Back to Unit {unitNumber}</Link>
+        Lesson not found.{' '}
+        <Link to={`/unit/${unitNumber}`} className="inline-flex min-h-11 items-center text-copper-2">
+          Back to Unit {unitNumber}
+        </Link>
       </p>
     )
   }
@@ -71,18 +85,18 @@ export function LessonPlayer() {
   }
 
   return (
-    <div className="lesson-screen mx-auto w-full max-w-[680px]">
-      <header className="lesson-header flex shrink-0 items-center gap-3 px-5 py-2">
+    <div className="lesson-screen">
+      <header className="lesson-header flex shrink-0 items-center py-2">
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
+          className="lesson-close flex items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
           aria-label="Close lesson"
           onClick={() => navigate(`/unit/${unitNumber}`)}
         >
           ✕
         </button>
         <div
-          className="h-3 flex-1 overflow-hidden rounded-full bg-board-2"
+          className="lesson-progress h-3 overflow-hidden rounded-full bg-board-2"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={total}
@@ -91,13 +105,14 @@ export function LessonPlayer() {
         >
           <div className="h-full rounded-full bg-copper" style={{ width: `${Math.round(progressRatio * 100)}%` }} />
         </div>
-        <p className="min-w-12 text-right text-sm text-ink">
+        <p className="lesson-xp text-right text-sm text-ink">
           XP <strong>{progress.xp}</strong>
         </p>
       </header>
 
-      <div className="lesson-body">
+      <div className="lesson-body" ref={bodyRef}>
         <div className="lesson-scrim" aria-hidden="true" />
+        <div className="lesson-spacer" aria-hidden="true" />
         <div className="lesson-stage">
           <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
             {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}

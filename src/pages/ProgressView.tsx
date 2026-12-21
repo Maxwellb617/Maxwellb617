@@ -42,7 +42,7 @@ export function ProgressView() {
                   {attempt.promptId} · {attempt.variant} · {attempt.passed ? 'passed' : 'not yet'} ·{' '}
                   {formatDuration(attempt.durationMs)} · {formatWhen(attempt.submittedAt)}
                 </p>
-                <pre className="mt-2 overflow-x-auto font-mono text-xs text-muted">{attempt.code || '(empty)'}</pre>
+                <pre className="code-line-scroll mt-2 font-mono text-muted">{attempt.code || '(empty)'}</pre>
               </li>
             ))}
           </ul>

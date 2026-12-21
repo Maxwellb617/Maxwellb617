@@ -34,7 +34,7 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
 
   return (
     <section className="toy-card p-4" aria-label="Simulated board preview">
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl">Board preview</h2>
         <span className="rounded-full bg-board-2 px-3 py-1 text-sm font-semibold text-copper-2">
           {kind === 'blink-later' ? 'Later-skill preview' : 'Structure preview'}

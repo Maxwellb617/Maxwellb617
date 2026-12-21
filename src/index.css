@@ -4,6 +4,9 @@
    Deep navy, chunky cards, copper traces, and a bright code editor.
    Original palette. Not a clone of other learning apps. */
 @theme {
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
   --font-sans: "Nunito", "Segoe UI", sans-serif;
   --font-display: "Nunito", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -25,10 +28,21 @@
   --color-lcd-ink: #f7f0dc;
 }
 
+:root {
+  --page-pad: 1rem;
+  --lesson-pad-y: 1rem;
+  --tap: 2.75rem;
+}
+
 html,
 body,
 #root {
   min-height: 100%;
+  min-height: 100dvh;
+}
+
+html {
+  overflow-x: clip;
 }
 
 .lesson-focus-root {
@@ -39,9 +53,35 @@ body,
 .lesson-screen {
   position: relative;
   display: flex;
+  width: 100%;
+  max-width: 42.5rem;
   height: 100dvh;
+  margin-inline: auto;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+.lesson-header {
+  gap: 0.5rem;
+  padding-inline: var(--page-pad);
+}
+
+.lesson-close {
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+}
+
+.lesson-progress {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.lesson-xp {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .lesson-body {
@@ -51,13 +91,18 @@ body,
   flex: 1;
   flex-direction: column;
   overflow-y: auto;
-  padding: 16px 20px 16px;
+  padding: var(--lesson-pad-y) var(--page-pad);
+}
+
+.lesson-spacer {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .lesson-stage {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
-  margin-top: auto;
 }
 
 .lesson-kicker {
@@ -75,10 +120,12 @@ body,
 .lesson-dock {
   position: relative;
   z-index: 4;
+  display: flex;
   flex-shrink: 0;
+  flex-direction: column;
   border-top: 1px solid #3d547c;
   background: #0c1428;
-  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  padding: 1rem var(--page-pad) calc(1rem + env(safe-area-inset-bottom));
 }
 
 .lesson-sheet,
@@ -89,10 +136,20 @@ body,
 }
 
 .lesson-sheet {
-  max-height: min(42dvh, 280px);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lesson-sheet > button,
+.lesson-sheet-closed > button {
+  flex-shrink: 0;
+  min-height: var(--tap);
 }
 
 .lesson-has-feedback .lesson-dock {
+  max-height: 60dvh;
+  overflow: hidden;
   border-top: 0;
   border-radius: 16px 16px 0 0;
   animation: lesson-sheet-up 250ms ease-out;
@@ -115,8 +172,9 @@ body,
   top: 0;
   z-index: 2;
   display: block;
-  height: 100%;
-  margin: -16px -20px -100%;
+  flex-shrink: 0;
+  height: var(--lesson-body-h, 100%);
+  margin: calc(-1 * var(--lesson-pad-y)) calc(-1 * var(--page-pad)) calc(var(--lesson-pad-y) - var(--lesson-body-h, 0px));
   background: rgba(0, 0, 0, 0.55);
   opacity: 0;
   pointer-events: none;
@@ -156,16 +214,22 @@ body,
 }
 
 .lesson-sheet-heading {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
   font-weight: 700;
-  line-height: 1.5rem;
+  line-height: 1.4;
 }
 
 .lesson-sheet-explain {
   margin: 0;
   font-size: 0.875rem;
-  line-height: 1.25rem;
+  line-height: 1.45;
+}
+
+.lesson-sheet-copy {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 @keyframes lesson-sheet-up {
@@ -188,82 +252,104 @@ body,
   }
 }
 
-.lesson-has-feedback h2 {
-  font-size: 0.8rem;
+.lesson-intro-title {
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.6rem);
+  line-height: 1.25;
 }
 
-@media (max-width: 420px) {
-  .lesson-intro-title {
-    font-size: 1.35rem;
-    line-height: 1.7rem;
+.lesson-choice,
+.lesson-tap {
+  min-height: var(--tap);
+}
+
+.lesson-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lesson-match {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.lesson-blank {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  font-size: max(13px, 0.8125rem);
+}
+
+.code-line-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: max(13px, 0.8125rem);
+}
+
+.code-scroll {
+  overflow-x: auto;
+  white-space: pre;
+  font-size: max(13px, 0.8125rem);
+  line-height: 1.45;
+  background-color: #070d1a;
+  background-image:
+    linear-gradient(to right, #070d1a, rgba(7, 13, 26, 0)),
+    linear-gradient(to left, #070d1a, rgba(7, 13, 26, 0)),
+    radial-gradient(farthest-side at 0 50%, rgba(142, 197, 255, 0.45), rgba(7, 13, 26, 0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(142, 197, 255, 0.45), rgba(7, 13, 26, 0));
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: 2rem 100%, 2rem 100%, 1.1rem 100%, 1.1rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #3d547c transparent;
+}
+
+@media (max-width: 22.4375rem) {
+  :root {
+    --page-pad: 0.75rem;
   }
 }
 
-@media (max-height: 700px) {
+@media (min-width: 30rem) {
+  .lesson-match {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .code-scroll,
+  .code-line-scroll,
+  .lesson-blank {
+    font-size: max(13px, 0.875rem);
+  }
+}
+
+@media (max-height: 31.25rem) {
+  :root {
+    --lesson-pad-y: 0.5rem;
+  }
+
   .lesson-header {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
   }
-  .lesson-body {
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-  .lesson-scrim {
-    margin: -8px -20px -100%;
-  }
+
   .lesson-exercise {
-    padding-top: 16px;
+    padding-top: 0.75rem;
   }
-  .lesson-exercise-title {
-    margin-bottom: 8px;
-  }
-  .lesson-has-feedback .lesson-sheet {
-    gap: 8px;
-  }
-  .lesson-prompt {
-    font-size: 0.95rem;
-    line-height: 1.25rem;
-  }
-  .lesson-code pre {
-    padding-top: 0.35rem;
-    padding-bottom: 0.35rem;
-    font-size: 12px;
-    line-height: 13px;
-  }
-  .lesson-choices > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 0.25rem;
-  }
-  .lesson-choice {
-    min-height: 2.5rem;
-    padding-top: 0.2rem;
-    padding-bottom: 0.2rem;
-    font-size: 0.875rem;
-    line-height: 1.15rem;
-  }
+
   .lesson-has-feedback .lesson-kicker {
     display: none;
   }
-  .lesson-has-feedback .lesson-exercise-title {
-    margin-bottom: 8px;
-  }
-  .lesson-has-feedback .lesson-code pre {
-    padding-top: 0.2rem;
-    padding-bottom: 0.2rem;
-    line-height: 11px;
-  }
-  .lesson-sheet-copy .text-sm,
-  .lesson-sheet-copy .text-xs {
-    line-height: 1.15rem;
-  }
-}
 
-.lesson-sheet-copy {
-  min-height: 0;
-  overflow-y: auto;
+  .lesson-sheet {
+    gap: 0.5rem;
+  }
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 12% 0%, rgba(255, 122, 50, 0.18), transparent 32%),
     radial-gradient(circle at 88% 8%, rgba(46, 201, 168, 0.12), transparent 28%),
@@ -321,15 +407,78 @@ h3 {
 
 .page-title {
   max-width: 100%;
-  font-size: 1.65rem;
-  line-height: 1.3;
+  font-size: clamp(1.35rem, 1.1rem + 1.3vw, 1.9rem);
+  line-height: 1.25;
   overflow-wrap: break-word;
 }
 
-@media (min-width: 640px) {
-  .page-title {
-    font-size: 1.9rem;
+.app-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+.app-header {
+  padding: calc(0.75rem + env(safe-area-inset-top)) var(--page-pad) 0.75rem;
+}
+
+.app-main {
+  padding: 1.25rem var(--page-pad) 1.5rem;
+  scroll-padding-bottom: 1rem;
+}
+
+@media (max-height: 31.25rem) {
+  .app-header {
+    padding-top: calc(0.35rem + env(safe-area-inset-top));
+    padding-bottom: 0.35rem;
   }
+
+  .app-main {
+    padding-top: 0.75rem;
+  }
+}
+
+.app-nav {
+  padding: 0.75rem max(var(--page-pad), env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(var(--page-pad), env(safe-area-inset-left));
+}
+
+.app-nav-row {
+  flex-wrap: wrap;
+}
+
+.app-nav .toy-btn {
+  min-width: 0;
+  flex: 1 1 5.5rem;
+  padding-inline: 0.5rem;
+  white-space: normal;
+  line-height: 1.15;
+}
+
+.code-frame {
+  position: relative;
+}
+
+.code-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.25rem;
+  pointer-events: none;
+  background: linear-gradient(to left, #070d1a 40%, rgba(7, 13, 26, 0));
+  opacity: 0;
+}
+
+.code-frame.code-overflows::after {
+  opacity: 1;
+}
+
+.app-title {
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.15rem);
+  line-height: 1.15;
 }
 
 .toy-btn {

@@ -81,7 +81,10 @@ export function PracticeEditor() {
   if (!prompt || !pack) {
     return (
       <p>
-        Practice prompt not found. <Link to="/unit/1">Back to Unit 1</Link>
+        Practice prompt not found.{' '}
+        <Link to="/unit/1" className="inline-flex min-h-11 items-center text-copper-2">
+          Back to Unit 1
+        </Link>
       </p>
     )
   }
@@ -300,7 +303,7 @@ export function PracticeEditor() {
                 <p>
                   {attempt.variant} · {attempt.passed ? 'passed' : 'needs work'} · {formatDuration(attempt.durationMs)}
                 </p>
-                <pre className="mt-2 overflow-x-auto font-mono text-xs text-muted">{attempt.code || '(empty)'}</pre>
+                <pre className="code-line-scroll mt-2 font-mono text-muted">{attempt.code || '(empty)'}</pre>
               </li>
             ))}
           </ul>
