@@ -8,12 +8,14 @@ export function FeedbackPanel({
   message,
   explanation,
   analogy,
+  compact = false,
 }: {
   correct: boolean
   tone?: AnswerTone
   message?: string
   explanation: string
   analogy?: string
+  compact?: boolean
 }) {
   const kind = correct ? 'correct' : tone === 'near' ? 'near' : 'wrong'
   const heading =
@@ -22,7 +24,7 @@ export function FeedbackPanel({
 
   return (
     <div
-      className={`correct-pop relative z-0 mt-3 rounded-[28px] border-4 p-4 ${
+      className={`correct-pop relative z-0 rounded-[22px] border-4 ${compact ? 'p-3' : 'mt-3 p-4'} ${
         kind === 'correct'
           ? 'border-led bg-[#12352f] shadow-[0_8px_0_#0d5c4e]'
           : kind === 'near'
@@ -31,9 +33,9 @@ export function FeedbackPanel({
       }`}
       role="status"
     >
-      <p className="mb-2 text-2xl">{heading}</p>
-      <p className="text-sm leading-6 text-ink">{explanation}</p>
-      {analogy ? <p className="mt-2 text-sm leading-6 text-muted">Designer note: {analogy}</p> : null}
+      <p className={`font-semibold ${compact ? 'mb-1 text-base leading-5' : 'mb-2 text-2xl'}`}>{heading}</p>
+      <p className="text-sm leading-5 text-ink">{explanation}</p>
+      {analogy && !compact ? <p className="mt-2 text-sm leading-6 text-muted">Designer note: {analogy}</p> : null}
     </div>
   )
 }

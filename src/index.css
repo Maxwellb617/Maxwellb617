@@ -31,6 +31,54 @@ body,
   min-height: 100%;
 }
 
+.lesson-focus-root {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.lesson-screen {
+  display: flex;
+  height: 100dvh;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.lesson-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem 0.35rem;
+}
+
+.lesson-dock {
+  flex-shrink: 0;
+  border-top: 3px solid #3d547c;
+  background: #0c1428;
+  padding: 0.5rem 0.75rem 0.65rem;
+}
+
+.lesson-sheet {
+  display: flex;
+  max-height: 38dvh;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (max-height: 700px) {
+  .lesson-body {
+    padding-top: 0.3rem;
+  }
+  .lesson-sheet-copy .text-sm {
+    line-height: 1.25rem;
+  }
+}
+
+.lesson-sheet-copy {
+  min-height: 0;
+  overflow-y: auto;
+}
+
 body {
   margin: 0;
   background:
@@ -282,7 +330,8 @@ h3 {
   .toy-btn,
   .answer-nudge,
   .answer-marker,
-  .answer-correction {
+  .answer-correction,
+  .lesson-sheet {
     animation: none;
     transition: none;
   }

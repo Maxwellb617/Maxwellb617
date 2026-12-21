@@ -14,18 +14,17 @@ export function LessonPlayer() {
   const lessons = lessonsForUnit(unitNumber)
   const lesson = getLesson(lessonId)
   const navigate = useNavigate()
-  const { markExercise, markLesson } = useProgress()
+  const { progress, markExercise, markLesson } = useProgress()
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [resolved, setResolved] = useState(false)
-  const [lastCorrect, setLastCorrect] = useState(false)
+  const [dock, setDock] = useState<HTMLElement | null>(null)
 
   // The same player is reused when the route lesson changes, so start fresh.
   useEffect(() => {
     setStarted(false)
     setIndex(0)
     setResolved(false)
-    setLastCorrect(false)
   }, [lessonId])
 
   const exercise = lesson?.exercises[index]
@@ -38,29 +37,25 @@ export function LessonPlayer() {
 
   if (!lesson || !lessons.some((item) => item.id === lesson.id)) {
     return (
-      <p>
+      <p className="p-4">
         Lesson not found. <Link to={`/unit/${unitNumber}`}>Back to Unit {unitNumber}</Link>
       </p>
     )
   }
 
+  const total = lesson.exercises.length
+  const done = started ? index + (resolved ? 1 : 0) : 0
+  const progressRatio = total === 0 ? 0 : done / total
+
   function handleResolved(correct: boolean) {
     if (!exercise || !lesson) return
     markExercise(exercise.id, exercise.prompt, lesson.id, correct)
-    // A miss keeps Check answer available so the learner can try again.
+    // A miss keeps the learner on this exercise. The sheet offers Try again.
     if (!correct) {
       setResolved(false)
-      requestAnimationFrame(() => {
-        document.querySelector('[role="status"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-      })
       return
     }
     setResolved(true)
-    setLastCorrect(true)
-    // Keep the continue button and the new feedback above the bottom nav.
-    requestAnimationFrame(() => {
-      document.getElementById('trace-lesson-actions')?.scrollIntoView({ block: 'end', behavior: 'smooth' })
-    })
   }
 
   function goNext() {
@@ -76,25 +71,64 @@ export function LessonPlayer() {
   }
 
   return (
-    <div className="space-y-4">
-      <Link to={`/unit/${unitNumber}`} className="inline-flex min-h-11 items-center text-sm text-copper-2">
-        ← Unit {unitNumber}
-      </Link>
-      <p className="text-sm text-muted">
-        {lesson.minutes} min · {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : 'Intro'}
-      </p>
-      <h2 className="page-title">{lesson.title}</h2>
+    <div className="lesson-screen mx-auto w-full max-w-3xl">
+      <header className="flex shrink-0 items-center gap-3 px-3 py-2">
+        <button
+          type="button"
+          className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
+          aria-label="Close lesson"
+          onClick={() => navigate(`/unit/${unitNumber}`)}
+        >
+          ✕
+        </button>
+        <div
+          className="h-3 flex-1 overflow-hidden rounded-full bg-board-2"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={done}
+          aria-label="Lesson progress"
+        >
+          <div className="h-full rounded-full bg-copper" style={{ width: `${Math.round(progressRatio * 100)}%` }} />
+        </div>
+        <p className="min-w-12 text-right text-sm text-ink">
+          XP <strong>{progress.xp}</strong>
+        </p>
+      </header>
+
+      <div className="lesson-body">
+        <p className="text-xs text-muted">
+          {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
+        </p>
+        <h2 className="text-base font-semibold leading-5">{lesson.title}</h2>
+
+        {!started ? (
+          <div className="mt-2 space-y-2">
+            <p className="text-sm leading-6">{lesson.intro}</p>
+            {lesson.analogy ? <p className="text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
+            {lesson.laterSkillNote ? (
+              <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm text-ink">{lesson.laterSkillNote}</p>
+            ) : null}
+            {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
+            {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+            <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
+          </div>
+        ) : exercise ? (
+          <div className="mt-2">
+            <ExerciseView
+              key={exercise.id}
+              exercise={exercise}
+              lessonMode
+              onResolved={handleResolved}
+              onContinue={goNext}
+              dock={dock}
+            />
+          </div>
+        ) : null}
+      </div>
 
       {!started ? (
-        <div className="space-y-4">
-          <p className="leading-7">{lesson.intro}</p>
-          {lesson.analogy ? <p className="toy-card p-4 text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
-          {lesson.laterSkillNote ? (
-            <p className="rounded-[28px] border-4 border-amber bg-[#2a2414] p-4 text-sm text-ink shadow-[0_8px_0_#08101f]">{lesson.laterSkillNote}</p>
-          ) : null}
-          {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} /> : null}
-          {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
-          <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
+        <div className="lesson-dock">
           <button
             type="button"
             className="toy-btn min-h-12 w-full bg-copper text-lg text-[#1a120c]"
@@ -103,21 +137,9 @@ export function LessonPlayer() {
             Start exercises
           </button>
         </div>
-      ) : exercise ? (
-        <div className="space-y-4">
-          <ExerciseView key={exercise.id} exercise={exercise} onResolved={handleResolved} />
-          {resolved ? (
-            <button
-              id="trace-lesson-actions"
-              type="button"
-              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-[#0c1428]"
-              onClick={goNext}
-            >
-              {lastCorrect ? 'Continue' : 'Continue after reading the explanation'}
-            </button>
-          ) : null}
-        </div>
-      ) : null}
+      ) : (
+        <div id="trace-lesson-dock" className="lesson-dock" ref={setDock} />
+      )}
     </div>
   )
 }
