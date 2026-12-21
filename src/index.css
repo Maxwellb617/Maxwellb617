@@ -73,7 +73,14 @@ body,
 }
 
 .lesson-has-feedback h2 {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 420px) {
+  .lesson-intro-title {
+    font-size: 1.35rem;
+    line-height: 1.7rem;
+  }
 }
 
 @media (max-height: 700px) {

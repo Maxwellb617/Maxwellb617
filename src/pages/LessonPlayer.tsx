@@ -97,17 +97,24 @@ export function LessonPlayer() {
       </header>
 
       <div className="lesson-body">
-        <p className="lesson-kicker text-xs text-muted">
+        <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
           {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
         </p>
-        <h2 className="text-base font-semibold leading-5">{lesson.title}</h2>
+        <h2 className={started ? 'lesson-exercise-title text-sm font-semibold leading-5 text-muted' : 'lesson-intro-title text-2xl font-bold leading-8'}>
+          {lesson.title}
+        </h2>
 
         {!started ? (
-          <div className="mt-2 space-y-2">
-            <p className="text-sm leading-6">{lesson.intro}</p>
-            {lesson.analogy ? <p className="text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
+          <div className="mt-3 space-y-3">
+            <p className="lesson-intro text-base leading-7">{lesson.intro}</p>
+            {lesson.analogy ? (
+              <p className="lesson-note text-sm leading-6 text-muted">
+                <span className="font-semibold text-copper-2">Designer note. </span>
+                {lesson.analogy}
+              </p>
+            ) : null}
             {lesson.laterSkillNote ? (
-              <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm text-ink">{lesson.laterSkillNote}</p>
+              <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
             ) : null}
             {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
             {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
