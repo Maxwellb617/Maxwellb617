@@ -72,7 +72,7 @@ export function LessonPlayer() {
 
   return (
     <div className="lesson-screen mx-auto w-full max-w-3xl">
-      <header className="flex shrink-0 items-center gap-3 px-3 py-2">
+      <header className="lesson-header flex shrink-0 items-center gap-3 px-3 py-2">
         <button
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
@@ -97,7 +97,7 @@ export function LessonPlayer() {
       </header>
 
       <div className="lesson-body">
-        <p className="text-xs text-muted">
+        <p className="lesson-kicker text-xs text-muted">
           {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}
         </p>
         <h2 className="text-base font-semibold leading-5">{lesson.title}</h2>
@@ -114,7 +114,7 @@ export function LessonPlayer() {
             <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
           </div>
         ) : exercise ? (
-          <div className="mt-2">
+          <div className="lesson-exercise mt-2">
             <ExerciseView
               key={exercise.id}
               exercise={exercise}

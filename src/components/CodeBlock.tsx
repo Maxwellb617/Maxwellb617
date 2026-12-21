@@ -11,8 +11,8 @@ export function CodeBlock({
   compact?: boolean
 }) {
   return (
-    <figure className={`overflow-hidden border-sky bg-lcd ${compact ? 'rounded-2xl border-2' : 'rounded-[28px] border-4 shadow-[0_8px_0_#08101f]'}`}>
-      <pre className={`overflow-x-auto font-mono text-lcd-ink ${compact ? 'whitespace-pre-wrap p-2.5 text-[13px] leading-5' : 'p-5 text-sm leading-7 sm:text-base'}`}>
+    <figure className={`overflow-hidden border-sky bg-lcd ${compact ? 'lesson-code rounded-2xl border-2' : 'rounded-[28px] border-4 shadow-[0_8px_0_#08101f]'}`}>
+      <pre className={`overflow-x-auto font-mono text-lcd-ink ${compact ? 'whitespace-pre-wrap px-2.5 py-2 text-[13px] leading-5' : 'p-5 text-sm leading-7 sm:text-base'}`}>
         <code dangerouslySetInnerHTML={{ __html: highlightArduino(code) }} />
       </pre>
       {caption ? (
