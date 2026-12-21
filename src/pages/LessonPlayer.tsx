@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { ExerciseView } from '../components/ExerciseView.tsx'
@@ -19,17 +19,6 @@ export function LessonPlayer() {
   const [index, setIndex] = useState(0)
   const [resolved, setResolved] = useState(false)
   const [dock, setDock] = useState<HTMLElement | null>(null)
-  const bodyRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const body = bodyRef.current
-    if (!body) return
-    const sync = () => body.style.setProperty('--lesson-body-h', `${body.clientHeight}px`)
-    sync()
-    const observer = new ResizeObserver(sync)
-    observer.observe(body)
-    return () => observer.disconnect()
-  }, [lessonId])
 
   // The same player is reused when the route lesson changes, so start fresh.
   useEffect(() => {
@@ -110,9 +99,8 @@ export function LessonPlayer() {
         </p>
       </header>
 
-      <div className="lesson-body" ref={bodyRef}>
-        <div className="lesson-scrim" aria-hidden="true" />
-        <div className="lesson-spacer" aria-hidden="true" />
+      <div className="lesson-scrim" aria-hidden="true" />
+      <div className="lesson-body">
         <div className="lesson-stage">
           <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">
             {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : `${lesson.minutes} min · Intro`}

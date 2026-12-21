@@ -54,9 +54,7 @@ html {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 42.5rem;
   height: 100dvh;
-  margin-inline: auto;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
   padding-right: env(safe-area-inset-right);
@@ -64,6 +62,10 @@ html {
 }
 
 .lesson-header {
+  position: relative;
+  z-index: 6;
+  width: min(100%, 42.5rem);
+  margin-inline: auto;
   gap: 0.5rem;
   padding-inline: var(--page-pad);
 }
@@ -85,18 +87,14 @@ html {
 }
 
 .lesson-body {
-  position: relative;
   display: flex;
+  width: min(100%, 42.5rem);
   min-height: 0;
   flex: 1;
   flex-direction: column;
+  margin-inline: auto;
   overflow-y: auto;
   padding: var(--lesson-pad-y) var(--page-pad);
-}
-
-.lesson-spacer {
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 .lesson-stage {
@@ -119,13 +117,15 @@ html {
 
 .lesson-dock {
   position: relative;
-  z-index: 4;
+  z-index: 6;
   display: flex;
+  width: min(100%, 42.5rem);
   flex-shrink: 0;
   flex-direction: column;
+  margin-inline: auto;
   border-top: 1px solid #3d547c;
   background: #0c1428;
-  padding: 1rem var(--page-pad) calc(1rem + env(safe-area-inset-bottom));
+  padding: 1rem var(--page-pad) max(16px, env(safe-area-inset-bottom));
 }
 
 .lesson-sheet,
@@ -148,11 +148,20 @@ html {
 }
 
 .lesson-has-feedback .lesson-dock {
+  width: 100%;
+  max-width: none;
   max-height: 60dvh;
+  margin-inline: 0;
   overflow: hidden;
   border-top: 0;
   border-radius: 16px 16px 0 0;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
   animation: lesson-sheet-up 250ms ease-out;
+}
+
+.lesson-has-feedback .lesson-sheet {
+  width: min(100%, 42.5rem);
+  margin-inline: auto;
 }
 
 .lesson-tone-correct .lesson-dock {
@@ -168,13 +177,9 @@ html {
 }
 
 .lesson-scrim {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: block;
-  flex-shrink: 0;
-  height: var(--lesson-body-h, 100%);
-  margin: calc(-1 * var(--lesson-pad-y)) calc(-1 * var(--page-pad)) calc(var(--lesson-pad-y) - var(--lesson-body-h, 0px));
+  position: fixed;
+  inset: 0;
+  z-index: 4;
   background: rgba(0, 0, 0, 0.55);
   opacity: 0;
   pointer-events: none;
@@ -187,7 +192,7 @@ html {
 
 .lesson-answer-lit {
   position: relative;
-  z-index: 3;
+  z-index: 5;
 }
 
 .lesson-choice-correct {
