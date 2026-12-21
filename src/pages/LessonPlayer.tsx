@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
+import { getPart } from '../data/parts.ts'
 import { ExerciseView } from '../components/ExerciseView.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { simulatorForLesson } from '../data/simulators.ts'
 import { getLesson, lessonsForUnit } from '../data/lessons.ts'
+import type { Lesson } from '../types.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
+
+function mentionedParts(lesson: Lesson) {
+  const text = JSON.stringify(lesson)
+  return ['led']
+    .map((id) => getPart(id))
+    .filter((part) => part?.ready && (lesson.partIds?.includes(part.id) || /\bLED\b/.test(text)))
+    .filter((part) => part !== undefined)
+}
 
 export function LessonPlayer() {
   const { lessonId = '', unitId = '1' } = useParams()
@@ -120,6 +130,15 @@ export function LessonPlayer() {
               ) : null}
               {lesson.laterSkillNote ? (
                 <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
+              ) : null}
+              {mentionedParts(lesson).length ? (
+                <p className="flex flex-wrap gap-2">
+                  {mentionedParts(lesson).map((part) => (
+                    <Link key={part.id} to={`/parts/${part.id}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-line px-3 text-sm text-copper-2">
+                      {part.name} card
+                    </Link>
+                  ))}
+                </p>
               ) : null}
               {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
               {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}

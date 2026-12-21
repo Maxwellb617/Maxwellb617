@@ -12,7 +12,9 @@ import {
   prefersReducedMotion,
   type AnswerGrade,
 } from '../lib/answerGrade.ts'
+import { playFeedbackSound } from '../lib/feedbackSound.ts'
 import { AnswerMarker } from './AnswerMarker.tsx'
+import { FeedbackVisual } from './FeedbackVisual.tsx'
 import { CodeBlock } from './CodeBlock.tsx'
 import { FeedbackPanel } from './FeedbackPanel.tsx'
 
@@ -105,6 +107,10 @@ export function ExerciseView({
   function finish(next: AnswerGrade) {
     setGrade(next)
     setRound((value) => value + 1)
+    playFeedbackSound(next.tone === 'correct' ? 'correct' : 'nudge')
+    if (next.tone === 'correct' && !prefersReducedMotion() && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(8)
+    }
     if (next.tone === 'correct') {
       setLocked(true)
       onResolved(true)
@@ -132,6 +138,7 @@ export function ExerciseView({
             tone={grade.tone}
             message={grade.message}
             explanation={exercise.explanation}
+            visual={lessonMode ? <FeedbackVisual exerciseId={exercise.id} tone={grade.tone} /> : undefined}
           />
         </div>
       ) : null}

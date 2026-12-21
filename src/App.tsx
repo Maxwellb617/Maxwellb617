@@ -3,6 +3,9 @@ import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-do
 import { AppShell } from './components/AppShell.tsx'
 import { BoardChallenge } from './pages/BoardChallenge.tsx'
 import { CircuitChallenge } from './pages/CircuitChallenge.tsx'
+import { CreditsPage } from './pages/CreditsPage.tsx'
+import { PartCardPage } from './pages/PartCardPage.tsx'
+import { PartsLibrary } from './pages/PartsLibrary.tsx'
 import { HomePath } from './pages/HomePath.tsx'
 import { LessonPlayer } from './pages/LessonPlayer.tsx'
 import { PracticeEditor } from './pages/PracticeEditor.tsx'
@@ -36,6 +39,9 @@ export default function App() {
         <Route element={<AppShell />}>
           <Route path="/" element={<HomePath />} />
           <Route path="/progress" element={<ProgressView />} />
+          <Route path="/parts" element={<PartsLibrary />} />
+          <Route path="/parts/:partId" element={<PartCardPage />} />
+          <Route path="/credits" element={<CreditsPage />} />
           <Route path="/review" element={<ReviewMode />} />
           <Route path="/unit/:unitId" element={<UnitOverview />} />
           <Route path="/unit/:unitId/lesson/:lessonId" element={<LessonRoute />} />

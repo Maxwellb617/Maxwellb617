@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { AnswerTone } from '../lib/answerGrade.ts'
 
 // Immediate feedback after an answer. Color is never the only signal:
@@ -8,6 +9,7 @@ export function FeedbackPanel({
   message,
   explanation,
   analogy,
+  visual,
   compact = false,
   bare = false,
 }: {
@@ -16,6 +18,7 @@ export function FeedbackPanel({
   message?: string
   explanation: string
   analogy?: string
+  visual?: ReactNode
   compact?: boolean
   bare?: boolean
 }) {
@@ -37,6 +40,7 @@ export function FeedbackPanel({
     >
       <p className={bare ? 'lesson-sheet-heading' : `font-semibold ${compact ? 'mb-0.5 text-sm leading-5' : 'mb-2 text-2xl'}`}>{heading}</p>
       <p className={bare ? 'lesson-sheet-explain' : `${compact ? 'text-xs leading-4' : 'text-sm leading-5'} text-ink`}>{explanation}</p>
+      {visual}
       {analogy && !compact ? <p className="mt-2 text-sm leading-6 text-muted">Designer note: {analogy}</p> : null}
     </div>
   )

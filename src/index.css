@@ -231,6 +231,64 @@ html {
   line-height: 1.45;
 }
 
+.feedback-visual {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  margin-top: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feedback-visual .part-art {
+  width: 5.5rem;
+  height: 3.75rem;
+  flex-shrink: 0;
+}
+
+.feedback-visual span {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.part-art,
+.part-photo {
+  display: block;
+  width: 6rem;
+  height: 4.25rem;
+  object-fit: contain;
+}
+
+.part-icon .part-art,
+.part-icon .part-photo {
+  width: 5.5rem;
+  height: 4rem;
+}
+
+.part-section {
+  border: 2px solid #3d547c;
+  border-radius: 1rem;
+  background: #17233c;
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.part-section summary {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.part-section-body {
+  padding-bottom: 0.5rem;
+}
+
+.part-section input[type='range'] {
+  min-height: var(--tap);
+}
+
 .lesson-sheet-copy {
   flex: 1 1 auto;
   min-height: 0;
