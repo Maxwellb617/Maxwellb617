@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { MatchBoard } from '../components/ExerciseView.tsx'
@@ -9,6 +9,8 @@ import { BOARD_CHALLENGE } from '../data/boardChallenge.ts'
 import { SIMULATORS } from '../data/simulators.ts'
 import type { AnswerGrade } from '../lib/answerGrade.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
+import { AskButton } from '../tutor/AskButton.tsx'
+import { useTutor } from '../tutor/TutorContext.tsx'
 
 export function BoardChallenge() {
   const { markChallenge, markExercise } = useProgress()
@@ -16,6 +18,18 @@ export function BoardChallenge() {
   const [grade, setGrade] = useState<AnswerGrade | null>(null)
   const [round, setRound] = useState(0)
   const correct = grade?.tone === 'correct'
+  const { patchContext } = useTutor()
+
+  useEffect(() => {
+    patchContext({
+      threadId: 'board-challenge',
+      lessonTitle: BOARD_CHALLENGE.title,
+      lessonText: `${BOARD_CHALLENGE.wiring}\n${BOARD_CHALLENGE.note}`,
+      code: BOARD_CHALLENGE.sketch,
+      grade: grade?.tone,
+      coaching: true,
+    })
+  }, [grade, patchContext])
 
   return (
     <div className="space-y-4">
@@ -25,6 +39,7 @@ export function BoardChallenge() {
       <h2 className="page-title">{BOARD_CHALLENGE.title}</h2>
       <p className="toy-card p-4 text-sm">Wiring: {BOARD_CHALLENGE.wiring}</p>
       <p className="text-sm text-muted">{BOARD_CHALLENGE.note}</p>
+      <AskButton draft="Give me a hint for these matches." />
       <CodeBlock code={BOARD_CHALLENGE.sketch} caption="Reading example. Later LED skills are labeled in the matches." />
       <SimulationPreview kind="blink-later" />
       <SimulatorTryLink link={SIMULATORS.blink} />

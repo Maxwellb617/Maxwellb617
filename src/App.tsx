@@ -12,6 +12,7 @@ import { PracticeEditor } from './pages/PracticeEditor.tsx'
 import { ProgressView } from './pages/ProgressView.tsx'
 import { ReviewMode } from './pages/ReviewMode.tsx'
 import { UnitOverview } from './pages/UnitOverview.tsx'
+import { TutorPanel } from './tutor/TutorPanel.tsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <TutorPanel />
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<HomePath />} />
