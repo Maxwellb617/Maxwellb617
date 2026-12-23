@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { AppShell } from './components/AppShell.tsx'
+import { BuildLogPage } from './pages/BuildLogPage.tsx'
+import { BuildPage } from './pages/BuildPage.tsx'
+import { BuildsPage } from './pages/BuildsPage.tsx'
 import { BoardChallenge } from './pages/BoardChallenge.tsx'
 import { CircuitChallenge } from './pages/CircuitChallenge.tsx'
 import { CreditsPage } from './pages/CreditsPage.tsx'
@@ -38,6 +41,9 @@ export default function App() {
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<HomePath />} />
+          <Route path="/builds" element={<BuildsPage />} />
+          <Route path="/builds/log" element={<BuildLogPage />} />
+          <Route path="/builds/:buildId" element={<BuildPage />} />
           <Route path="/progress" element={<ProgressView />} />
           <Route path="/parts" element={<PartsLibrary />} />
           <Route path="/parts/:partId" element={<PartCardPage />} />

@@ -57,9 +57,10 @@ export function PartArt({
         <g>
           <path d="M8 34h18M70 34h18" stroke={ink} strokeWidth="2" />
           <rect x="26" y="24" width="44" height="20" rx="4" fill="#c4a574" stroke={ink} />
-          <rect x="34" y="24" width="4" height="20" fill="#6d2f2f" />
-          <rect x="44" y="24" width="4" height="20" fill="#1a1a1a" />
-          <rect x="54" y="24" width="4" height="20" fill="#c4492c" />
+          <rect x="32" y="24" width="4" height="20" fill="#c4492c" />
+          <rect x="40" y="24" width="4" height="20" fill="#c4492c" />
+          <rect x="48" y="24" width="4" height="20" fill="#6d2f2f" />
+          <rect x="58" y="24" width="4" height="20" fill="#d4af37" />
         </g>
       ) : null}
       {part === 'photoresistor' ? (
