@@ -6,7 +6,9 @@ import { ExerciseView } from '../components/ExerciseView.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { simulatorForLesson } from '../data/simulators.ts'
+import { getBuild, LAST_UNIT4_LESSON_ID, LED_BLINK_BUILD_ID } from '../data/builds.ts'
 import { getLesson, lessonsForUnit } from '../data/lessons.ts'
+import { buildUnlocked, missingUnlocks } from '../lib/buildUnlock.ts'
 import type { Lesson } from '../types.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 import { AskButton } from '../tutor/AskButton.tsx'
@@ -32,12 +34,16 @@ export function LessonPlayer() {
   const [index, setIndex] = useState(0)
   const [resolved, setResolved] = useState(false)
   const [dock, setDock] = useState<HTMLElement | null>(null)
+  const [finished, setFinished] = useState(false)
+  const [lessonXpAwarded, setLessonXpAwarded] = useState(false)
 
   // The same player is reused when the route lesson changes, so start fresh.
   useEffect(() => {
     setStarted(false)
     setIndex(0)
     setResolved(false)
+    setFinished(false)
+    setLessonXpAwarded(false)
   }, [lessonId])
 
   const exercise = lesson?.exercises[index]
@@ -93,9 +99,47 @@ export function LessonPlayer() {
       setResolved(false)
       return
     }
+    const firstFinish = !progress.completedLessonIds.includes(lesson.id)
     markLesson(lesson.id)
+    // The last Unit 4 lesson can unlock the LED Build, so it ends on a done screen.
+    if (lesson.id === LAST_UNIT4_LESSON_ID) {
+      setLessonXpAwarded(firstFinish)
+      setFinished(true)
+      return
+    }
     if (nextLesson) navigate(`/unit/${unitNumber}/lesson/${nextLesson.id}`)
     else navigate(`/unit/${unitNumber}`)
+  }
+
+  if (finished) {
+    const build = getBuild(LED_BLINK_BUILD_ID)
+    // markLesson updates progress after this render, so count this lesson as done.
+    const progressAfterLesson = progress.completedLessonIds.includes(lesson.id)
+      ? progress
+      : { ...progress, completedLessonIds: [...progress.completedLessonIds, lesson.id] }
+    const open = build ? buildUnlocked(build, progressAfterLesson) : false
+    const missing = build ? missingUnlocks(build, progressAfterLesson) : []
+    return (
+      <div className="lesson-screen">
+        <div className="lesson-body">
+          <div className="lesson-stage space-y-4">
+            <p className="lesson-kicker text-xs font-semibold tracking-wide text-muted uppercase">Lesson done</p>
+            <h2 className="lesson-intro-title text-2xl font-bold leading-8">{lesson.title}</h2>
+            <p>{lessonXpAwarded ? 'Lesson XP +25' : 'This lesson was already complete.'}</p>
+            {open && build ? (
+              <Link to={`/builds/${build.id}`} className="toy-btn inline-flex min-h-12 w-full items-center justify-center bg-copper text-lg text-[#1a120c]">
+                Start the Build
+              </Link>
+            ) : (
+              <p className="text-sm text-muted">{missing.join(' ') || 'The Build stays locked until the circuit check is saved.'}</p>
+            )}
+            <Link to={`/unit/${unitNumber}`} className="inline-flex min-h-11 items-center text-copper-2">
+              Back to the unit
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (

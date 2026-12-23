@@ -46,6 +46,11 @@ export function addXp(state: ProgressState, amount: number): ProgressState {
   return { ...touchStreak(state), xp: state.xp + amount }
 }
 
+// Build XP is awarded by the Build screen only on the first "It works!".
+export function awardBuildXp(state: ProgressState, amount: number): ProgressState {
+  return addXp(state, amount)
+}
+
 export function recordExerciseResult(
   state: ProgressState,
   exerciseId: string,

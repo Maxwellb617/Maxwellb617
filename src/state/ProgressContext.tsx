@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 import type { PracticeAttempt, ProgressState } from '../types.ts'
 import {
+  awardBuildXp,
   completeChallenge,
   completeCircuitChallenge,
   completeLesson,
@@ -20,6 +21,7 @@ interface ProgressApi {
   markChallenge: () => void
   markCircuitChallenge: () => void
   saveAttempt: (attempt: PracticeAttempt, title: string) => void
+  awardBuildXp: (amount: number) => void
 }
 
 const ProgressContext = createContext<ProgressApi | null>(null)
@@ -55,6 +57,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       },
       saveAttempt(attempt, title) {
         commit((current) => recordPracticeAttempt(current, attempt, title))
+      },
+      awardBuildXp(amount) {
+        commit((current) => awardBuildXp(current, amount))
       },
     }
   }, [progress])
