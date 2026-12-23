@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useProgress } from '../state/ProgressContext.tsx'
 
-// Shared chrome: name, XP, streak, and the three main places to go.
+// Shared chrome: name, XP, streak, and the main places to go.
 export function AppShell() {
   const { progress } = useProgress()
   const { pathname } = useLocation()
@@ -16,7 +16,7 @@ export function AppShell() {
   }
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `toy-btn flex min-h-12 min-w-0 flex-1 items-center justify-center px-2 text-center text-base ${
+    `toy-btn flex min-h-12 min-w-0 flex-1 items-center justify-center px-1 text-center text-sm sm:text-base ${
       isActive ? 'bg-copper text-[#1a120c]' : 'bg-panel text-ink shadow-[0_6px_0_#08101f]'
     }`
 
@@ -42,9 +42,12 @@ export function AppShell() {
         <Outlet />
       </main>
       <nav className="app-nav shrink-0 border-t-4 border-line bg-board/95">
-        <div className="app-nav-row mx-auto flex max-w-3xl gap-2">
+        <div className="app-nav-row mx-auto grid max-w-3xl grid-cols-4 gap-2">
           <NavLink to="/" end className={linkClass}>
             Path
+          </NavLink>
+          <NavLink to="/builds" className={linkClass}>
+            Builds
           </NavLink>
           <NavLink to="/review" className={linkClass}>
             Review
