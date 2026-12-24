@@ -11,6 +11,8 @@ import { getLesson, lessonsForUnit } from '../data/lessons.ts'
 import { buildUnlocked, missingUnlocks } from '../lib/buildUnlock.ts'
 import type { Lesson } from '../types.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
+import { AskButton } from '../tutor/AskButton.tsx'
+import { useTutor } from '../tutor/TutorContext.tsx'
 
 function mentionedParts(lesson: Lesson) {
   const text = JSON.stringify(lesson)
@@ -27,6 +29,7 @@ export function LessonPlayer() {
   const lesson = getLesson(lessonId)
   const navigate = useNavigate()
   const { progress, markExercise, markLesson } = useProgress()
+  const { patchContext, setOpen } = useTutor()
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [resolved, setResolved] = useState(false)
@@ -44,6 +47,18 @@ export function LessonPlayer() {
   }, [lessonId])
 
   const exercise = lesson?.exercises[index]
+
+  useEffect(() => {
+    if (!lesson) return
+    patchContext({
+      threadId: lesson.id,
+      lessonTitle: lesson.title,
+      lessonText: [lesson.intro, lesson.analogy, lesson.laterSkillNote].filter(Boolean).join('\n'),
+      exercise: started ? exercise?.prompt : undefined,
+      ...(started ? {} : { code: lesson.exampleCode }),
+      coaching: started,
+    })
+  }, [lesson, started, exercise, patchContext])
   const nextLesson = useMemo(() => {
     const current = lessons.findIndex((item) => item.id === lessonId)
     return lessons[current + 1]
@@ -151,6 +166,9 @@ export function LessonPlayer() {
         <p className="lesson-xp text-right text-sm text-ink">
           XP <strong>{progress.xp}</strong>
         </p>
+        <button type="button" className="lesson-ask min-h-11 shrink-0 rounded-2xl border-2 border-line px-2 text-sm text-copper-2" onClick={() => setOpen(true)}>
+          Ask
+        </button>
       </header>
 
       <div className="lesson-scrim" aria-hidden="true" />
@@ -184,6 +202,7 @@ export function LessonPlayer() {
                   ))}
                 </p>
               ) : null}
+              <AskButton draft="Explain this lesson more simply." />
               {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} compact /> : null}
               {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
               <SimulatorTryLink link={simulatorForLesson(lesson.id)} />

@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { PartPicture } from '../components/parts/PartArt.tsx'
 import { getPart } from '../data/parts.ts'
+import { AskButton } from '../tutor/AskButton.tsx'
+import { useTutor } from '../tutor/TutorContext.tsx'
 
 function Section({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
   return (
@@ -17,6 +19,18 @@ export function PartCardPage() {
   const { partId = '' } = useParams()
   const part = getPart(partId)
   const [level, setLevel] = useState(40)
+  const { patchContext } = useTutor()
+
+  useEffect(() => {
+    if (!part?.ready) return
+    patchContext({
+      threadId: `part:${part.id}`,
+      partName: part.name,
+      partNotes: [part.howItWorks, part.analogy, part.voltageNote, ...part.connect, ...part.safety].join('\n'),
+      code: part.starterCode,
+      coaching: false,
+    })
+  }, [part, patchContext])
 
   if (!part || !part.ready) {
     return (
@@ -45,6 +59,7 @@ export function PartCardPage() {
           <p className="text-muted">{part.description}</p>
         </div>
       </header>
+      <AskButton draft="How do I wire this?" />
 
       <Section title="How it works" open>
         <p>{part.howItWorks}</p>

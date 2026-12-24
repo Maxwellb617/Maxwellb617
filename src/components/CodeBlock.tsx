@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { highlightArduino } from '../lib/highlight.ts'
+import { AskButton } from '../tutor/AskButton.tsx'
 
 // Read-only code on a toy LCD screen. Used in lessons and solutions.
 export function CodeBlock({
@@ -38,6 +39,9 @@ export function CodeBlock({
       {caption ? (
         <figcaption className={`border-t border-sky/40 text-sky ${compact ? 'px-3 py-1 text-xs' : 'border-t-4 px-4 py-2 text-sm'}`}>{caption}</figcaption>
       ) : null}
+      <div className={`flex justify-end border-t border-sky/30 ${compact ? 'px-2 py-1' : 'px-3 py-2'}`}>
+        <AskButton draft="What does this code do?" patch={{ code }} />
+      </div>
     </figure>
   )
 }
