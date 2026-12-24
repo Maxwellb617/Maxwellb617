@@ -29,12 +29,12 @@ export function FeedbackPanel({
 
   return (
     <div
-      className={`relative z-0 ${bare ? 'lesson-sheet-copy-text' : `correct-pop rounded-[18px] ${compact ? 'border-2 p-2' : 'mt-3 border-4 p-4'} ${
+      className={`relative z-0 ${bare ? 'lesson-sheet-copy-text' : `rounded-xl ${compact ? 'border p-2' : 'mt-3 border p-4'} ${
         kind === 'correct'
-          ? 'border-led bg-[#12352f] shadow-[0_8px_0_#0d5c4e]'
+          ? 'border-led bg-[#12352f]'
           : kind === 'near'
-            ? 'border-amber bg-[#2a2414] shadow-[0_8px_0_#8a6230]'
-            : 'border-[#c98993] bg-[#2a1c22] shadow-[0_8px_0_#6d4048]'
+            ? 'border-amber bg-[#2a2414]'
+            : 'border-[#c98993] bg-[#2a1c22]'
       }`}`}
       role="status"
     >

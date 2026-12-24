@@ -250,7 +250,7 @@ function ChoiceExercise({
             type="button"
             disabled={locked}
             onClick={() => setPicked(choice.id)}
-            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 text-left ${lessonMode ? 'lesson-choice text-sm' : 'min-h-12 border-4 py-3'} ${state} ${missed && nudging ? 'answer-nudge' : ''}`}
+            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left ${lessonMode ? 'lesson-choice text-sm' : 'min-h-12 py-3'} ${state} ${missed && nudging ? 'answer-nudge' : ''}`}
           >
             {missed ? (
               <span className={`answer-marker ${grade?.tone === 'near' ? 'answer-marker-near' : 'answer-marker-wrong'}`}>
@@ -319,7 +319,7 @@ function InlineSnippet({
   }, [snippet, values])
 
   return (
-    <figure className={`code-frame overflow-hidden rounded-2xl border-2 bg-lcd ${overflows ? 'code-overflows' : ''} ${correct ? 'lesson-answer-lit lesson-choice-correct' : missed ? `lesson-answer-lit ${missClass}` : 'border-sky'}`}>
+    <figure className={`code-frame overflow-hidden rounded-xl border bg-lcd ${overflows ? 'code-overflows' : ''} ${correct ? 'lesson-answer-lit lesson-choice-correct' : missed ? `lesson-answer-lit ${missClass}` : 'border-sky'}`}>
       <pre ref={preRef} className="code-scroll p-2.5 font-mono leading-6 text-lcd-ink">
         {parts.map((part, index) => (
           <span key={`${part}-${index}`}>
@@ -331,7 +331,7 @@ function InlineSnippet({
                 disabled={locked}
                 size={Math.max(answers[index]?.length ?? 4, values[index]?.length ?? 0, 2) + 1}
                 onChange={(event) => onChange(index, event.target.value)}
-                className={`lesson-blank mx-0.5 inline-block rounded-md border-2 px-1 py-0.5 font-mono text-ink caret-amber ${
+                className={`lesson-blank mx-0.5 inline-block rounded-md border px-1 py-0.5 font-mono text-ink caret-amber ${
                   correct ? 'lesson-choice-correct' : missed ? missClass : 'border-amber bg-[#132038]'
                 } ${missed && nudging ? 'answer-nudge' : ''}`}
                 style={{ width: `max(2.75rem, ${Math.max(answers[index]?.length ?? 4, values[index]?.length ?? 0, 3) + 2}ch)` }}
@@ -401,7 +401,7 @@ function FillExercise({
         <div>
           <button
             type="button"
-            className="min-h-11 rounded-xl border-2 border-line bg-panel px-3 text-sm text-copper-2"
+            className="min-h-11 rounded-xl border border-line bg-panel px-3 text-sm text-copper-2"
             aria-expanded={hintOpen}
             onClick={() => setHintOpen((open) => !open)}
           >
@@ -422,7 +422,7 @@ function FillExercise({
                   next[index] = event.target.value
                   setValues(next)
                 }}
-                className="mt-1 min-h-12 w-full rounded-2xl border-4 border-line bg-panel px-3 font-mono text-ink caret-amber"
+                className="mt-1 min-h-12 w-full rounded-xl border border-line bg-panel px-3 font-mono text-ink caret-amber"
               />
             </label>
           ))
@@ -476,7 +476,7 @@ function ReorderExercise({
       {lines.map((line, index) => (
         <div
           key={`${line}-${index}`}
-          className={`flex items-center gap-2 rounded-2xl border-2 bg-panel px-2 py-1 ${
+          className={`flex items-center gap-2 rounded-xl border bg-panel px-2 py-1 ${
             index === firstOff ? (grade?.tone === 'near' ? 'border-amber' : 'border-[#c98993]') : 'border-line'
           } ${index === firstOff && nudging ? 'answer-nudge' : ''}`}
         >
@@ -533,7 +533,7 @@ function SpotBugExercise({
             type="button"
             disabled={locked}
             onClick={() => setPicked(index)}
-            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 text-left font-mono ${
+            className={`lesson-tap flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left font-mono ${
               grade?.tone === 'correct' && picked === index
                 ? 'lesson-choice-correct lesson-answer-lit'
                 : missed
@@ -609,7 +609,7 @@ function MatchExercise({
               type="button"
               disabled={locked}
               onClick={() => setSelectedCode(pair.id)}
-              className={`lesson-tap w-full rounded-2xl border-2 py-2 text-left font-mono ${lessonMode ? 'px-2' : 'min-h-12 border-4 px-3'} ${
+              className={`lesson-tap w-full rounded-xl border py-2 text-left font-mono ${lessonMode ? 'px-2' : 'min-h-12 px-3'} ${
                 selectedCode === pair.id ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
               } ${missed && nudging ? 'answer-nudge' : ''}`}
             >
@@ -633,8 +633,8 @@ function MatchExercise({
             type="button"
             disabled={locked || !selectedCode}
             onClick={() => chooseBehavior(behavior)}
-            className={`toy-choice lesson-tap w-full rounded-2xl border-2 border-line bg-board-2 px-2 py-2 text-left text-sm disabled:opacity-70 ${
-              lessonMode ? '' : 'min-h-12 border-4 px-3'
+            className={`toy-choice lesson-tap w-full rounded-xl border border-line bg-board-2 px-2 py-2 text-left text-sm disabled:opacity-70 ${
+              lessonMode ? '' : 'min-h-12 border px-3'
             }`}
           >
             {behavior}

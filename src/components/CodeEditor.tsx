@@ -78,7 +78,7 @@ export function CodeEditor({
           Autocomplete
         </button>
       </div>
-      <div className="relative overflow-hidden rounded-[28px] border-4 border-sky bg-lcd shadow-[0_8px_0_#08101f]">
+      <div className="relative overflow-hidden rounded-2xl border border-sky bg-lcd">
         <pre
           ref={highlightRef}
           aria-hidden="true"
@@ -111,7 +111,7 @@ export function CodeEditor({
             <li key={item.label}>
               <button
                 type="button"
-                className="min-h-11 w-full rounded-2xl border-4 border-line bg-panel px-2 font-mono text-sm text-ink shadow-[0_4px_0_#08101f]"
+                className="min-h-11 w-full rounded-xl border border-line bg-panel px-2 font-mono text-sm text-ink"
                 onClick={() => insertSnippet(item.insert)}
               >
                 {item.label}

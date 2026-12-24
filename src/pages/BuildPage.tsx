@@ -113,12 +113,12 @@ export function BuildPage() {
             if (!part) return null
             return part.ready ? (
               <li key={id}>
-                <Link to={`/parts/${part.id}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-line px-3 text-sm text-copper-2">
+                <Link to={`/parts/${part.id}`} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-sm text-copper-2">
                   {part.name} card
                 </Link>
               </li>
             ) : (
-              <li key={id} className="inline-flex min-h-11 items-center rounded-full border-2 border-line px-3 text-sm text-muted">
+              <li key={id} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-sm text-muted">
                 {part.name}
               </li>
             )
@@ -163,7 +163,7 @@ export function BuildPage() {
       <section className="space-y-3">
         <h3 className="text-lg font-semibold">Starter code</h3>
         <CodeBlock code={build.starterCode} caption="pinMode, digitalWrite, and delay. Pin 13 also drives the onboard L LED." />
-        <button type="button" className="toy-btn min-h-12 w-full bg-panel px-4 text-ink shadow-[0_6px_0_#08101f]" onClick={() => void copyCode()}>
+        <button type="button" className="toy-btn min-h-12 w-full border-line bg-panel px-4 text-ink" onClick={() => void copyCode()}>
           {copied ? 'Copied' : 'Copy starter code'}
         </button>
         <a
@@ -237,7 +237,7 @@ export function BuildPage() {
                 <label className="block text-sm">
                   Say
                   <textarea
-                    className="mt-1 min-h-20 w-full rounded-2xl border-2 border-line bg-board px-3 py-2 text-ink"
+                    className="mt-1 min-h-20 w-full rounded-xl border border-line bg-board px-3 py-2 text-ink"
                     value={beat.say}
                     onChange={(event) => {
                       const next = beats.map((item, itemIndex) =>
@@ -250,7 +250,7 @@ export function BuildPage() {
                 <label className="block text-sm">
                   Show
                   <textarea
-                    className="mt-1 min-h-20 w-full rounded-2xl border-2 border-line bg-board px-3 py-2 text-ink"
+                    className="mt-1 min-h-20 w-full rounded-xl border border-line bg-board px-3 py-2 text-ink"
                     value={beat.show}
                     onChange={(event) => {
                       const next = beats.map((item, itemIndex) =>

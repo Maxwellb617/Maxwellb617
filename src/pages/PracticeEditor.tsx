@@ -166,7 +166,7 @@ export function PracticeEditor() {
             type="button"
             disabled={item !== 'main' && !extrasUnlocked}
             onClick={() => switchVariant(item)}
-            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-[#1a120c]' : 'bg-panel text-ink shadow-[0_6px_0_#08101f]'}`}
+            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-[#1a120c]' : 'border-line bg-panel text-ink'}`}
           >
             {item === 'main' ? 'Main prompt' : item === 'remix' ? 'Remix' : 'Debug it'}
           </button>
@@ -213,7 +213,7 @@ export function PracticeEditor() {
 
       {result ? (
         <section
-          className={`space-y-2 rounded-[28px] border-4 p-4 ${
+          className={`space-y-2 rounded-2xl border p-4 ${
             tone === 'correct'
               ? 'border-led bg-[#12352f]'
               : tone === 'near'

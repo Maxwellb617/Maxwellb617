@@ -22,7 +22,7 @@ export function ProgressView() {
       </p>
       <button
         type="button"
-        className="toy-btn min-h-12 bg-panel px-4 text-ink shadow-[0_6px_0_#08101f]"
+        className="toy-btn min-h-12 border-line bg-panel px-4 text-ink"
         aria-pressed={muted}
         onClick={() => {
           const next = !muted

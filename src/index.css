@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Trace visual identity: a night maker bench.
-   Deep navy, chunky cards, copper traces, and a bright code editor.
+   Deep navy, quiet cards, copper accents, and a bright code editor.
    Original palette. Not a clone of other learning apps. */
 @theme {
   --breakpoint-sm: 30rem;
@@ -153,10 +153,10 @@ html {
   max-height: 60dvh;
   margin-inline: 0;
   overflow: hidden;
-  border-top: 0;
-  border-radius: 16px 16px 0 0;
+  border-top: 1px solid #3d547c;
+  border-radius: 12px 12px 0 0;
   padding-bottom: max(16px, env(safe-area-inset-bottom));
-  animation: lesson-sheet-up 250ms ease-out;
+  animation: lesson-sheet-up 180ms ease-out;
 }
 
 .lesson-has-feedback .lesson-sheet {
@@ -198,19 +198,16 @@ html {
 .lesson-choice-correct {
   border-color: #2ec9a8;
   background: #12352f;
-  box-shadow: 0 4px 0 #0d5c4e;
 }
 
 .lesson-choice-near {
   border-color: #ffc14a;
   background: #2a2414;
-  box-shadow: 0 4px 0 #8a6230;
 }
 
 .lesson-choice-wrong {
   border-color: #ff6d80;
   background: #2a1c22;
-  box-shadow: 0 4px 0 #6d4048;
 }
 
 .lesson-answer-icon {
@@ -267,8 +264,8 @@ html {
 }
 
 .part-section {
-  border: 2px solid #3d547c;
-  border-radius: 1rem;
+  border: 1px solid #3d547c;
+  border-radius: 12px;
   background: #17233c;
   padding: 0.25rem 0.75rem 0.5rem;
 }
@@ -297,8 +294,8 @@ html {
 
 @keyframes lesson-sheet-up {
   from {
-    transform: translateY(24px);
-    opacity: 0.4;
+    transform: translateY(8px);
+    opacity: 0.7;
   }
   to {
     transform: translateY(0);
@@ -436,30 +433,22 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Breadboard holes on a dark card. */
-.board-holes {
-  background-image: radial-gradient(rgba(255, 176, 122, 0.18) 1.5px, transparent 1.6px);
-  background-size: 16px 16px;
-}
-
 .trace-path {
   background-image: linear-gradient(#ff7a32, #ff7a32);
-  background-size: 8px 100%;
+  background-size: 2px 100%;
   background-repeat: no-repeat;
-  background-position: 25px 0;
+  background-position: 15px 0;
 }
 
 .toy-card {
-  border: 4px solid #3d547c;
-  border-radius: 28px;
+  border: 1px solid #3d547c;
+  border-radius: 16px;
   background: #17233c;
-  box-shadow: 0 8px 0 #08101f;
 }
 
 .toy-card-current {
   border-color: #ff7a32;
   border-style: solid;
-  box-shadow: 0 8px 0 #b34712;
 }
 
 .toy-card-locked {
@@ -545,48 +534,30 @@ h3 {
 }
 
 .toy-btn {
-  border-radius: 1.25rem;
+  border: 1px solid #3d547c;
+  border-radius: 12px;
   font-weight: 700;
-  box-shadow: 0 6px 0 #b34712;
-  transition:
-    transform 90ms ease,
-    box-shadow 90ms ease;
+  transition: filter 90ms ease, background-color 90ms ease;
 }
 
 .toy-btn:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #b34712;
+  filter: brightness(0.94);
 }
 
-.toy-btn-teal {
-  box-shadow: 0 6px 0 #0d5c4e;
-}
-
-.toy-btn-teal:active:not(:disabled) {
-  box-shadow: 0 2px 0 #0d5c4e;
-}
-
+.toy-btn-teal,
 .toy-btn-sky {
-  box-shadow: 0 6px 0 #245ea8;
-}
-
-.toy-btn-sky:active:not(:disabled) {
-  box-shadow: 0 2px 0 #245ea8;
+  border-color: transparent;
 }
 
 .toy-chip {
-  border: 3px solid #3d547c;
+  border: 1px solid #3d547c;
   border-radius: 999px;
   background: #17233c;
-  box-shadow: 0 4px 0 #08101f;
 }
 
-.toy-choice {
-  box-shadow: 0 6px 0 #08101f;
-}
-
+.toy-choice,
 .toy-choice-on {
-  box-shadow: 0 6px 0 #b34712;
+  border-radius: 12px;
 }
 
 @keyframes led-pulse {
@@ -603,22 +574,12 @@ h3 {
 
 @keyframes correct-pop {
   0% {
-    transform: translateY(10px);
-    opacity: 0.7;
+    transform: translateY(4px);
+    opacity: 0.85;
   }
   100% {
     transform: translateY(0);
     opacity: 1;
-  }
-}
-
-@keyframes bead-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
   }
 }
 
@@ -682,10 +643,6 @@ h3 {
   animation: space-collapse 360ms ease-out;
 }
 
-.bead-bounce {
-  animation: bead-bounce 1.4s ease-in-out infinite;
-}
-
 /* Bright syntax on the dark editor. */
 .tok-comment {
   color: #9eb4d4;
@@ -714,8 +671,7 @@ h3 {
   opacity: 1;
   background: #121a2e;
   color: #c5d0e4;
-  border: 3px dashed #6d84ad;
-  box-shadow: none;
+  border: 1px dashed #6d84ad;
 }
 
 .build-diagram {
@@ -729,8 +685,8 @@ h3 {
   width: 5.5rem;
   height: 5.5rem;
   object-fit: cover;
-  border-radius: 1rem;
-  border: 2px solid #3d547c;
+  border-radius: 12px;
+  border: 1px solid #3d547c;
 }
 
 .build-celebrate {
@@ -744,7 +700,6 @@ h3 {
 
   .led-on,
   .correct-pop,
-  .bead-bounce,
   .toy-btn,
   .answer-nudge,
   .answer-marker,

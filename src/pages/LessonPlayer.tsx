@@ -132,14 +132,14 @@ export function LessonPlayer() {
       <header className="lesson-header flex shrink-0 items-center py-2">
         <button
           type="button"
-          className="lesson-close flex items-center justify-center rounded-2xl border-2 border-line bg-panel text-lg text-ink"
+          className="lesson-close flex items-center justify-center rounded-xl border border-line bg-panel text-lg text-ink"
           aria-label="Close lesson"
           onClick={() => navigate(`/unit/${unitNumber}`)}
         >
           ✕
         </button>
         <div
-          className="lesson-progress h-3 overflow-hidden rounded-full bg-board-2"
+          className="lesson-progress h-1.5 overflow-hidden rounded-full bg-board-2"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={total}
@@ -173,12 +173,12 @@ export function LessonPlayer() {
                 </p>
               ) : null}
               {lesson.laterSkillNote ? (
-                <p className="rounded-2xl border-2 border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
+                <p className="rounded-xl border border-amber bg-[#2a2414] p-3 text-sm leading-6 text-ink">{lesson.laterSkillNote}</p>
               ) : null}
               {mentionedParts(lesson).length ? (
                 <p className="flex flex-wrap gap-2">
                   {mentionedParts(lesson).map((part) => (
-                    <Link key={part.id} to={`/parts/${part.id}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-line px-3 text-sm text-copper-2">
+                    <Link key={part.id} to={`/parts/${part.id}`} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-sm text-copper-2">
                       {part.name} card
                     </Link>
                   ))}

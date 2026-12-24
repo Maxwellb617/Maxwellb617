@@ -95,7 +95,7 @@ export function BuildLogPage() {
         <label className="block text-sm">
           Build
           <select
-            className="mt-1 min-h-12 w-full rounded-2xl border-2 border-line bg-board px-3 text-ink"
+            className="mt-1 min-h-12 w-full rounded-xl border border-line bg-board px-3 text-ink"
             value={buildId}
             onChange={(event) => setBuildId(event.target.value)}
           >
@@ -109,7 +109,7 @@ export function BuildLogPage() {
         <label className="block text-sm">
           Notes
           <textarea
-            className="mt-1 min-h-24 w-full rounded-2xl border-2 border-line bg-board px-3 py-2 text-ink"
+            className="mt-1 min-h-24 w-full rounded-xl border border-line bg-board px-3 py-2 text-ink"
             value={note}
             onChange={(event) => setNote(event.target.value)}
           />
@@ -117,7 +117,7 @@ export function BuildLogPage() {
         <label className="block text-sm">
           Minutes, optional
           <input
-            className="mt-1 min-h-12 w-full rounded-2xl border-2 border-line bg-board px-3 text-ink"
+            className="mt-1 min-h-12 w-full rounded-xl border border-line bg-board px-3 text-ink"
             inputMode="numeric"
             value={minutes}
             onChange={(event) => setMinutes(event.target.value)}
@@ -144,7 +144,7 @@ export function BuildLogPage() {
         {message ? <p className="text-sm text-led">{message}</p> : null}
       </form>
 
-      <button type="button" className="toy-btn min-h-12 w-full bg-panel px-4 text-ink shadow-[0_6px_0_#08101f]" onClick={exportPlan}>
+      <button type="button" className="toy-btn min-h-12 w-full border-line bg-panel px-4 text-ink" onClick={exportPlan}>
         Export video plan
       </button>
 

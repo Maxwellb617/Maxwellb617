@@ -17,12 +17,12 @@ export function AppShell() {
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `toy-btn flex min-h-12 min-w-0 flex-1 items-center justify-center px-1 text-center text-sm sm:text-base ${
-      isActive ? 'bg-copper text-[#1a120c]' : 'bg-panel text-ink shadow-[0_6px_0_#08101f]'
+      isActive ? 'bg-copper text-[#1a120c]' : 'border-line bg-panel text-ink'
     }`
 
   return (
     <div className="app-shell mx-auto flex w-full max-w-3xl flex-col">
-      <header className="app-header shrink-0 border-b-4 border-line bg-board/95 backdrop-blur">
+      <header className="app-header shrink-0 border-b border-line bg-board/95 backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-copper-2">Night bench</p>
@@ -41,7 +41,7 @@ export function AppShell() {
       <main className="app-main min-h-0 flex-1 overflow-y-auto">
         <Outlet />
       </main>
-      <nav className="app-nav shrink-0 border-t-4 border-line bg-board/95">
+      <nav className="app-nav shrink-0 border-t border-line bg-board/95">
         <div className="app-nav-row mx-auto grid max-w-3xl grid-cols-4 gap-2">
           <NavLink to="/" end className={linkClass}>
             Path
