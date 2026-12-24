@@ -1,14 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { CIRCUIT_CHALLENGE } from '../data/circuitChallenge.ts'
 import { SIMULATORS } from '../data/simulators.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
+import { AskButton } from '../tutor/AskButton.tsx'
+import { useTutor } from '../tutor/TutorContext.tsx'
 
 export function CircuitChallenge() {
   const { progress, markCircuitChallenge } = useProgress()
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const allChecked = CIRCUIT_CHALLENGE.checks.every((item) => checked[item.id])
+  const { patchContext } = useTutor()
+
+  useEffect(() => {
+    patchContext({
+      threadId: 'circuit-challenge',
+      lessonTitle: CIRCUIT_CHALLENGE.title,
+      lessonText: `${CIRCUIT_CHALLENGE.parts}\n${CIRCUIT_CHALLENGE.steps.join('\n')}`,
+      coaching: true,
+    })
+  }, [patchContext])
 
   return (
     <div className="space-y-4">
@@ -17,6 +29,7 @@ export function CircuitChallenge() {
       </Link>
       <h2 className="page-title">{CIRCUIT_CHALLENGE.title}</h2>
       <p className="toy-card p-4 text-sm">Parts: {CIRCUIT_CHALLENGE.parts}</p>
+      <AskButton draft="How do I wire this?" />
       <ol className="space-y-2">
         {CIRCUIT_CHALLENGE.steps.map((step, index) => (
           <li key={step} className="toy-card p-4 text-sm leading-6">

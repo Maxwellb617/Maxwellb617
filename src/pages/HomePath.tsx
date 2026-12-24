@@ -16,7 +16,7 @@ export function HomePath() {
         <p className="mt-2 text-muted">
           Unit 2 is still unbuilt and is not marked complete. The circuit unit and Digital output are open so you can play the new work. Later units stay locked.
         </p>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
+        <div className="mt-4 grid grid-cols-1 gap-2 text-center text-sm sm:grid-cols-3">
           <div className="rounded-3xl bg-board-2 p-3 shadow-[0_5px_0_#08101f]">
             <p className="text-muted">XP</p>
             <p className="text-2xl">{progress.xp}</p>
@@ -67,8 +67,8 @@ export function HomePath() {
                 locked ? 'toy-card-locked' : current ? 'toy-card-current' : ''
               }`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
                   <p className="text-sm font-semibold uppercase tracking-wide text-muted">Unit {unit.id}</p>
                   <h3 className="text-2xl">{unit.title}</h3>
                   <p className="mt-1 text-sm text-muted">{unit.blurb}</p>
