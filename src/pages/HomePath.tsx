@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { UNITS } from '../data/units.ts'
+import { PLAYABLE_UNIT_IDS, UNITS } from '../data/units.ts'
 import { unit1ProgressRatio } from '../lib/progress.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
@@ -14,7 +14,7 @@ export function HomePath() {
         <p className="text-sm font-semibold text-copper-2">Maxwell’s bench</p>
         <h2 className="page-title mt-1">Follow the jumper path</h2>
         <p className="mt-2 text-muted">
-          Unit 1 is open. Later units stay locked until a future slice. Your Inland Uno can wait on the desk.
+          Unit 2 is still unbuilt and is not marked complete. The circuit unit and Digital output are open so you can play the new work. Later units stay locked.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
           <div className="rounded-3xl bg-board-2 p-3 shadow-[0_5px_0_#08101f]">
@@ -47,10 +47,20 @@ export function HomePath() {
 
       <ol className="trace-path relative space-y-5 pl-2">
         {UNITS.map((unit) => {
-          const locked = unit.id !== 1
+          const playable = PLAYABLE_UNIT_IDS.has(unit.id)
+          const locked = !playable
           const completed = unit.id === 1 && unitDone
           const current = unit.id === 1 && !unitDone
-          const status = completed ? 'Completed' : current ? 'Current' : 'Locked'
+          const open = playable && unit.id !== 1
+          const status = completed
+            ? 'Completed'
+            : current
+              ? 'Current'
+              : unit.id === 2
+                ? 'Not built yet'
+                : open
+                  ? 'Open'
+                  : 'Locked'
           const body = (
             <div
               className={`toy-card ml-12 p-4 ${
@@ -64,10 +74,10 @@ export function HomePath() {
                   <p className="mt-1 text-sm text-muted">{unit.blurb}</p>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                  className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${
                     completed
                       ? 'bg-led text-[#0c1428]'
-                      : current
+                      : current || open
                         ? 'bg-copper text-[#1a120c]'
                         : 'bg-board-2 text-ink'
                   }`}
@@ -84,18 +94,18 @@ export function HomePath() {
                 className={`absolute left-2 top-5 h-8 w-8 rounded-full border-4 ${
                   completed
                     ? 'border-led bg-led'
-                    : current
+                    : current || open
                       ? 'bead-bounce border-copper bg-amber'
                       : 'border-line bg-panel'
                 }`}
                 aria-hidden="true"
               />
-              {locked ? (
-                <div aria-disabled="true">{body}</div>
-              ) : (
-                <Link to="/unit/1" className="block">
+              {playable ? (
+                <Link to={`/unit/${unit.id}`} className="block">
                   {body}
                 </Link>
+              ) : (
+                <div aria-disabled="true">{body}</div>
               )}
             </li>
           )

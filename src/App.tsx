@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { AppShell } from './components/AppShell.tsx'
 import { BoardChallenge } from './pages/BoardChallenge.tsx'
+import { CircuitChallenge } from './pages/CircuitChallenge.tsx'
 import { HomePath } from './pages/HomePath.tsx'
 import { LessonPlayer } from './pages/LessonPlayer.tsx'
 import { PracticeEditor } from './pages/PracticeEditor.tsx'
@@ -36,10 +37,11 @@ export default function App() {
           <Route path="/" element={<HomePath />} />
           <Route path="/progress" element={<ProgressView />} />
           <Route path="/review" element={<ReviewMode />} />
-          <Route path="/unit/1" element={<UnitOverview />} />
-          <Route path="/unit/1/lesson/:lessonId" element={<LessonRoute />} />
+          <Route path="/unit/:unitId" element={<UnitOverview />} />
+          <Route path="/unit/:unitId/lesson/:lessonId" element={<LessonRoute />} />
           <Route path="/unit/1/practice/:promptId" element={<PracticeRoute />} />
           <Route path="/unit/1/challenge" element={<BoardChallenge />} />
+          <Route path="/unit/3/challenge" element={<CircuitChallenge />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

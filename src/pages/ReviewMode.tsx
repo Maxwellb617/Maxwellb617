@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { unitIdForLesson } from '../data/lessons.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 // Review resurfaces questions and writing prompts that were missed.
@@ -19,8 +20,10 @@ export function ReviewMode() {
                 ? `/unit/1/practice/${item.promptId}`
                 : item.lessonId === 'board-challenge'
                   ? '/unit/1/challenge'
+                  : item.lessonId === 'unit3-circuit-challenge'
+                    ? '/unit/3/challenge'
                   : item.lessonId
-                    ? `/unit/1/lesson/${item.lessonId}`
+                    ? `/unit/${unitIdForLesson(item.lessonId)}/lesson/${item.lessonId}`
                     : '/unit/1'
             return (
               <li key={item.id}>

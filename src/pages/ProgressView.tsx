@@ -22,6 +22,10 @@ export function ProgressView() {
         <h3 className="text-2xl">Unit completion</h3>
         <p className="mt-2 text-sm text-muted">Unit 1 is {Math.round(unit1ProgressRatio(progress) * 100)}% complete.</p>
         <p className="mt-1 text-sm">{unitDone ? 'Badge: Unit 1 Sketch structure' : 'Unit 1 badge is still waiting.'}</p>
+        <p className="mt-1 text-sm text-muted">Unit 2 is not built yet, and it is not marked complete.</p>
+        <p className="mt-1 text-sm">
+          {progress.completedCircuitChallenge ? 'Circuit challenge saved.' : 'Circuit challenge is still open.'}
+        </p>
         <p className="mt-2 text-sm text-muted">
           Badges: {progress.badges.length ? progress.badges.join(', ') : 'none yet'}
         </p>
