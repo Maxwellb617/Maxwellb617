@@ -3,34 +3,34 @@ import { PLAYABLE_UNIT_IDS, UNITS } from '../data/units.ts'
 import { unit1ProgressRatio } from '../lib/progress.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
-// Home path: completed, current, and locked units on a chunky jumper-wire trail.
+// Home path: completed, current, and locked units on a thin copper trail.
 export function HomePath() {
   const { progress, unitDone } = useProgress()
   const ratio = unit1ProgressRatio(progress)
 
   return (
     <div>
-      <section className="toy-card board-holes mb-6 p-5">
+      <section className="toy-card mb-5 p-4">
         <p className="text-sm font-semibold text-copper-2">Maxwell’s bench</p>
         <h2 className="page-title mt-1">Follow the jumper path</h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Unit 2 is still unbuilt and is not marked complete. The circuit unit and Digital output are open so you can play the new work. Later units stay locked.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
-          <div className="rounded-3xl bg-board-2 p-3 shadow-[0_5px_0_#08101f]">
+          <div className="rounded-xl bg-board-2 px-2 py-2">
             <p className="text-muted">XP</p>
-            <p className="text-2xl">{progress.xp}</p>
+            <p className="text-xl">{progress.xp}</p>
           </div>
-          <div className="rounded-3xl bg-[#1c3a5c] p-3 shadow-[0_5px_0_#08101f]">
+          <div className="rounded-xl bg-board-2 px-2 py-2">
             <p className="text-muted">Streak</p>
-            <p className="text-2xl">{progress.streak}d</p>
+            <p className="text-xl">{progress.streak}d</p>
           </div>
-          <div className="rounded-3xl bg-[#3a2418] p-3 shadow-[0_5px_0_#08101f]">
+          <div className="rounded-xl bg-board-2 px-2 py-2">
             <p className="text-muted">Unit 1</p>
-            <p className="text-2xl">{Math.round(ratio * 100)}%</p>
+            <p className="text-xl">{Math.round(ratio * 100)}%</p>
           </div>
         </div>
-        <div className="mt-4 h-5 overflow-hidden rounded-full border-4 border-line bg-board">
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-board-2">
           <div
             className="h-full rounded-full bg-copper"
             style={{ width: `${Math.max(8, Math.round(ratio * 100))}%` }}
@@ -45,7 +45,7 @@ export function HomePath() {
         )}
       </section>
 
-      <ol className="trace-path relative space-y-5 pl-2">
+      <ol className="trace-path relative space-y-2 pl-1">
         {UNITS.map((unit) => {
           const playable = PLAYABLE_UNIT_IDS.has(unit.id)
           const locked = !playable
@@ -63,18 +63,18 @@ export function HomePath() {
                   : 'Locked'
           const body = (
             <div
-              className={`toy-card ml-12 p-4 ${
+              className={`toy-card ml-9 px-3 py-3 ${
                 locked ? 'toy-card-locked' : current ? 'toy-card-current' : ''
               }`}
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-muted">Unit {unit.id}</p>
-                  <h3 className="text-2xl">{unit.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{unit.blurb}</p>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">Unit {unit.id}</p>
+                  <h3 className="text-lg leading-6">{unit.title}</h3>
+                  <p className="mt-1 text-sm leading-5 text-muted">{unit.blurb}</p>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
                     completed
                       ? 'bg-led text-[#0c1428]'
                       : current || open
@@ -91,12 +91,12 @@ export function HomePath() {
           return (
             <li key={unit.id} className="relative">
               <span
-                className={`absolute left-2 top-5 h-8 w-8 rounded-full border-4 ${
+                className={`absolute left-2 top-4 h-3.5 w-3.5 rounded-full ${
                   completed
-                    ? 'border-led bg-led'
+                    ? 'bg-led'
                     : current || open
-                      ? 'bead-bounce border-copper bg-amber'
-                      : 'border-line bg-panel'
+                      ? 'bg-copper'
+                      : 'bg-line'
                 }`}
                 aria-hidden="true"
               />

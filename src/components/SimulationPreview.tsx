@@ -34,7 +34,7 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
 
   return (
     <section className="toy-card p-4" aria-label="Simulated board preview">
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl">Board preview</h2>
         <span className="rounded-full bg-board-2 px-3 py-1 text-sm font-semibold text-copper-2">
           {kind === 'blink-later' ? 'Later-skill preview' : 'Structure preview'}
@@ -47,7 +47,7 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
       </p>
       <div className="mb-4 flex items-center gap-4">
         <div
-          className={`h-14 w-14 rounded-full border-4 ${
+          className={`h-14 w-14 rounded-full border-2 ${
             ledOn ? 'led-on border-copper bg-amber' : 'border-line bg-board-2'
           }`}
           aria-hidden="true"
@@ -61,7 +61,7 @@ export function SimulationPreview({ kind }: { kind: PreviewKind }) {
           </p>
         </div>
       </div>
-      <div className="rounded-3xl border-4 border-sky bg-lcd p-3 font-mono text-sm leading-6 text-[#ffe08a]">
+      <div className="rounded-xl border border-sky bg-lcd p-3 font-mono text-sm leading-6 text-[#ffe08a]">
         <p className="mb-1 text-sky">Fake Serial Monitor</p>
         {lines.map((line, index) => (
           <p key={`${line}-${index}`}>{line}</p>

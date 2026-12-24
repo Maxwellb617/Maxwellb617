@@ -1,13 +1,37 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { formatDuration, formatWhen } from '../lib/dates.ts'
+import { setSoundMuted, soundMuted } from '../lib/feedbackSound.ts'
 import { unit1ProgressRatio } from '../lib/progress.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 export function ProgressView() {
   const { progress, unitDone } = useProgress()
+  const [muted, setMuted] = useState(() => soundMuted())
 
   return (
     <div className="space-y-5">
       <h2 className="page-title">Progress</h2>
+      <p className="flex flex-wrap gap-3">
+        <Link to="/parts" className="inline-flex min-h-11 items-center text-copper-2">
+          Parts library
+        </Link>
+        <Link to="/credits" className="inline-flex min-h-11 items-center text-copper-2">
+          Credits
+        </Link>
+      </p>
+      <button
+        type="button"
+        className="toy-btn min-h-12 border-line bg-panel px-4 text-ink"
+        aria-pressed={muted}
+        onClick={() => {
+          const next = !muted
+          setSoundMuted(next)
+          setMuted(next)
+        }}
+      >
+        {muted ? 'Sound off' : 'Sound on'}
+      </button>
       <div className="grid grid-cols-2 gap-3">
         <div className="toy-card bg-board-2 p-4">
           <p className="text-sm text-muted">XP</p>
@@ -42,7 +66,7 @@ export function ProgressView() {
                   {attempt.promptId} · {attempt.variant} · {attempt.passed ? 'passed' : 'not yet'} ·{' '}
                   {formatDuration(attempt.durationMs)} · {formatWhen(attempt.submittedAt)}
                 </p>
-                <pre className="mt-2 overflow-x-auto font-mono text-xs text-muted">{attempt.code || '(empty)'}</pre>
+                <pre className="code-line-scroll mt-2 font-mono text-muted">{attempt.code || '(empty)'}</pre>
               </li>
             ))}
           </ul>

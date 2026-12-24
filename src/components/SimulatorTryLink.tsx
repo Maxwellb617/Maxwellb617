@@ -12,7 +12,7 @@ export function SimulatorTryLink({ link }: { link: SimulatorLink }) {
       >
         Try it in the simulator
       </a>
-      <p className="text-sm leading-6 text-muted">{link.note}</p>
+      <p className="text-sm leading-5 text-muted">{link.note}</p>
     </div>
   )
 }

@@ -73,6 +73,19 @@ export function UnitOverview() {
         </section>
       ) : null}
 
+      {unitNumber === 4 ? (
+        <section>
+          <h3 className="mb-3 text-xl font-semibold">Build</h3>
+          <Link to="/builds" className="toy-card flex min-h-14 items-center justify-between px-4 py-3">
+            <span>
+              <span className="block text-xs text-muted">After these lessons and the Unit 3 circuit</span>
+              <span className="font-medium">Blink an external LED</span>
+            </span>
+            <span className="text-sm text-copper-2">Builds</span>
+          </Link>
+        </section>
+      ) : null}
+
       {unitNumber === 1 ? (
         <>
           <section>
