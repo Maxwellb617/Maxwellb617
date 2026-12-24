@@ -82,7 +82,7 @@ function ChoiceExercise({
             disabled={locked}
             onClick={() => setPicked(choice.id)}
             className={`min-h-12 w-full rounded-2xl border-4 px-4 py-3 text-left ${
-              selected ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
+              selected ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
             }`}
           >
             {choice.label}
@@ -93,7 +93,7 @@ function ChoiceExercise({
         type="button"
         disabled={!picked || locked}
         onClick={() => onFinish(picked === exercise.answerId)}
-        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-[#1a120c] disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -125,7 +125,7 @@ function FillExercise({
               next[index] = event.target.value
               setValues(next)
             }}
-            className="mt-1 min-h-12 w-full rounded-2xl border-4 border-line bg-panel px-3 font-mono"
+            className="mt-1 min-h-12 w-full rounded-2xl border-4 border-line bg-panel px-3 font-mono text-ink caret-amber"
           />
         </label>
       ))}
@@ -136,7 +136,7 @@ function FillExercise({
         onClick={() =>
           onFinish(values.every((value, index) => normalizeAnswer(value) === exercise.answers[index]))
         }
-        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-[#1a120c] disabled:bg-board-2 disabled:text-ink"
       >
         Check answer
       </button>
@@ -170,12 +170,12 @@ function ReorderExercise({
   return (
     <div className="space-y-2">
       {lines.map((line, index) => (
-        <div key={`${line}-${index}`} className="flex items-center gap-2 rounded-3xl border-4 border-line bg-panel p-2 shadow-[0_5px_0_#e0b24a]">
+        <div key={`${line}-${index}`} className="flex items-center gap-2 rounded-3xl border-4 border-line bg-panel p-2 shadow-[0_5px_0_#08101f]">
           <code className="flex-1 font-mono text-sm">{line || ' '}</code>
-          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-white" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
+          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, -1)} aria-label={`Move line ${index + 1} up`}>
             ↑
           </button>
-          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-white" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
+          <button type="button" className="toy-btn toy-btn-sky min-h-11 min-w-11 bg-sky text-[#0c1428]" disabled={locked} onClick={() => move(index, 1)} aria-label={`Move line ${index + 1} down`}>
             ↓
           </button>
         </div>
@@ -184,7 +184,7 @@ function ReorderExercise({
         type="button"
         disabled={locked}
         onClick={() => onFinish(lines.join('\n') === exercise.lines.join('\n'))}
-        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-[#1a120c]"
       >
         Check order
       </button>
@@ -211,7 +211,7 @@ function SpotBugExercise({
           disabled={locked}
           onClick={() => setPicked(index)}
           className={`min-h-12 w-full rounded-2xl border-4 px-3 py-2 text-left font-mono text-sm ${
-            picked === index ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
+            picked === index ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
           }`}
         >
           {line || ' '}
@@ -221,7 +221,7 @@ function SpotBugExercise({
         type="button"
         disabled={picked === null || locked}
         onClick={() => onFinish(picked === exercise.bugLineIndex)}
-        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-[#1a120c] disabled:bg-board-2 disabled:text-ink"
       >
         Check line
       </button>
@@ -261,7 +261,7 @@ function MatchExercise({
             disabled={locked}
             onClick={() => setSelectedCode(pair.id)}
             className={`min-h-12 w-full rounded-2xl border-4 px-3 py-2 text-left font-mono text-sm ${
-              selectedCode === pair.id ? 'border-copper bg-panel-2 shadow-[0_6px_0_#c2410c]' : 'border-line bg-panel shadow-[0_6px_0_#e0b24a]'
+              selectedCode === pair.id ? 'toy-choice-on border-copper bg-panel-2' : 'toy-choice border-line bg-panel'
             }`}
           >
             {pair.code}
@@ -277,7 +277,7 @@ function MatchExercise({
             type="button"
             disabled={locked || !selectedCode}
             onClick={() => chooseBehavior(behavior)}
-            className="min-h-12 w-full rounded-2xl border-4 border-line bg-board-2 px-3 py-2 text-left text-sm shadow-[0_5px_0_#e0b24a] disabled:opacity-50"
+            className="toy-choice min-h-12 w-full rounded-2xl border-4 border-line bg-board-2 px-3 py-2 text-left text-sm disabled:opacity-70"
           >
             {behavior}
           </button>
@@ -287,7 +287,7 @@ function MatchExercise({
         type="button"
         disabled={!complete || locked}
         onClick={() => onFinish(exercise.pairs.every((pair) => map[pair.id] === pair.behavior))}
-        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-ink disabled:bg-board-2 disabled:text-ink"
+        className="toy-btn relative z-10 min-h-12 w-full bg-copper text-[#1a120c] disabled:bg-board-2 disabled:text-ink"
       >
         Check matches
       </button>

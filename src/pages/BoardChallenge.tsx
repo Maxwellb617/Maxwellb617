@@ -4,7 +4,9 @@ import { CodeBlock } from '../components/CodeBlock.tsx'
 import { MatchBoard } from '../components/ExerciseView.tsx'
 import { FeedbackPanel } from '../components/FeedbackPanel.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
 import { BOARD_CHALLENGE } from '../data/boardChallenge.ts'
+import { SIMULATORS } from '../data/simulators.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
 export function BoardChallenge() {
@@ -18,11 +20,12 @@ export function BoardChallenge() {
       <Link to="/unit/1" className="inline-flex min-h-11 items-center text-sm text-copper-2">
         ← Unit 1
       </Link>
-      <h2 className="text-3xl font-bold">{BOARD_CHALLENGE.title}</h2>
+      <h2 className="page-title">{BOARD_CHALLENGE.title}</h2>
       <p className="toy-card p-4 text-sm">Wiring: {BOARD_CHALLENGE.wiring}</p>
       <p className="text-sm text-muted">{BOARD_CHALLENGE.note}</p>
       <CodeBlock code={BOARD_CHALLENGE.sketch} caption="Reading example. Later LED skills are labeled in the matches." />
       <SimulationPreview kind="blink-later" />
+      <SimulatorTryLink link={SIMULATORS.blink} />
       <MatchBoard
         key={round}
         pairs={BOARD_CHALLENGE.pairs}
@@ -47,7 +50,7 @@ export function BoardChallenge() {
       {locked && !correct ? (
         <button
           type="button"
-          className="toy-btn min-h-12 w-full bg-copper text-ink"
+          className="toy-btn min-h-12 w-full bg-copper text-[#1a120c]"
           onClick={() => {
             setLocked(false)
             setCorrect(false)

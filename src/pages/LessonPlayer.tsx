@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { ExerciseView } from '../components/ExerciseView.tsx'
 import { SimulationPreview } from '../components/SimulationPreview.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
+import { simulatorForLesson } from '../data/simulators.ts'
 import { getLesson, UNIT1_LESSONS } from '../data/unit1Lessons.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
 
@@ -69,20 +71,21 @@ export function LessonPlayer() {
       <p className="text-sm text-muted">
         {lesson.minutes} min · {started ? `Exercise ${index + 1} of ${lesson.exercises.length}` : 'Intro'}
       </p>
-      <h2 className="text-3xl font-bold">{lesson.title}</h2>
+      <h2 className="page-title">{lesson.title}</h2>
 
       {!started ? (
         <div className="space-y-4">
           <p className="leading-7">{lesson.intro}</p>
           {lesson.analogy ? <p className="toy-card p-4 text-sm text-muted">Designer note: {lesson.analogy}</p> : null}
           {lesson.laterSkillNote ? (
-            <p className="rounded-[28px] border-4 border-amber bg-[#fff1c9] p-4 text-sm shadow-[0_8px_0_#e0b24a]">{lesson.laterSkillNote}</p>
+            <p className="rounded-[28px] border-4 border-amber bg-[#2a2414] p-4 text-sm text-ink shadow-[0_8px_0_#08101f]">{lesson.laterSkillNote}</p>
           ) : null}
           {lesson.exampleCode ? <CodeBlock code={lesson.exampleCode} caption={lesson.exampleCaption} /> : null}
           {lesson.preview ? <SimulationPreview kind={lesson.preview} /> : null}
+          <SimulatorTryLink link={simulatorForLesson(lesson.id)} />
           <button
             type="button"
-            className="toy-btn min-h-12 w-full bg-copper text-lg text-ink"
+            className="toy-btn min-h-12 w-full bg-copper text-lg text-[#1a120c]"
             onClick={() => setStarted(true)}
           >
             Start exercises
@@ -95,7 +98,7 @@ export function LessonPlayer() {
             <button
               id="trace-lesson-actions"
               type="button"
-              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-white"
+              className="toy-btn toy-btn-teal relative z-10 mb-4 min-h-12 w-full scroll-mb-44 bg-led text-lg text-[#0c1428]"
               onClick={goNext}
             >
               {lastCorrect ? 'Continue' : 'Continue after reading the explanation'}

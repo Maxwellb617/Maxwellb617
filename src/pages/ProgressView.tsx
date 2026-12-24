@@ -7,13 +7,13 @@ export function ProgressView() {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-4xl">Progress</h2>
+      <h2 className="page-title">Progress</h2>
       <div className="grid grid-cols-2 gap-3">
         <div className="toy-card bg-board-2 p-4">
           <p className="text-sm text-muted">XP</p>
           <p className="text-4xl">{progress.xp}</p>
         </div>
-        <div className="toy-card bg-[#d7ecff] p-4">
+        <div className="toy-card bg-[#1c3a5c] p-4">
           <p className="text-sm text-muted">Daily streak</p>
           <p className="text-4xl">{progress.streak}</p>
         </div>

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeBlock } from '../components/CodeBlock.tsx'
 import { CodeEditor } from '../components/CodeEditor.tsx'
+import { SimulatorTryLink } from '../components/SimulatorTryLink.tsx'
+import { SIMULATORS } from '../data/simulators.ts'
 import { getPractice } from '../data/unit1Practice.ts'
 import { checkSketch } from '../lib/checks.ts'
 import { formatDuration } from '../lib/dates.ts'
@@ -115,9 +117,10 @@ export function PracticeEditor() {
         ← Unit 1
       </Link>
       <p className="text-sm uppercase tracking-wide text-muted">{currentPrompt.level} practice</p>
-      <h2 className="text-3xl font-bold">{currentPack.title}</h2>
+      <h2 className="page-title">{currentPack.title}</h2>
       <p className="leading-7">{currentPack.task}</p>
       <p className="toy-card p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
+      <SimulatorTryLink link={SIMULATORS.starter} />
 
       <div className="flex flex-wrap gap-2">
         {(['main', 'remix', 'debug'] as Variant[]).map((item) => (
@@ -126,7 +129,7 @@ export function PracticeEditor() {
             type="button"
             disabled={item !== 'main' && !extrasUnlocked}
             onClick={() => switchVariant(item)}
-            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-ink' : 'bg-white text-ink shadow-[0_6px_0_#e0b24a]'}`}
+            className={`toy-btn min-h-11 px-3 text-sm ${variant === item ? 'bg-copper text-[#1a120c]' : 'bg-panel text-ink shadow-[0_6px_0_#08101f]'}`}
           >
             {item === 'main' ? 'Main prompt' : item === 'remix' ? 'Remix' : 'Debug it'}
           </button>
@@ -146,14 +149,14 @@ export function PracticeEditor() {
       <div className="grid gap-2 sm:grid-cols-2">
         <button
           type="button"
-          className="toy-btn toy-btn-sky min-h-12 bg-sky text-white"
+          className="toy-btn toy-btn-sky min-h-12 bg-sky text-[#0c1428]"
           onClick={() => setHintLevel((level) => Math.min(3, level + 1))}
         >
           Hint {Math.min(3, hintLevel + 1)}
         </button>
         <button
           type="button"
-          className="toy-btn min-h-12 bg-copper text-ink"
+          className="toy-btn min-h-12 bg-copper text-[#1a120c]"
           onClick={() => runCheck(currentPack.rules)}
         >
           Check sketch
@@ -183,7 +186,7 @@ export function PracticeEditor() {
       {attempted ? (
         <button
           type="button"
-          className="toy-btn toy-btn-sky min-h-12 w-full bg-sky text-white"
+          className="toy-btn toy-btn-sky min-h-12 w-full bg-sky text-[#0c1428]"
           onClick={() => {
             setShowSolution(true)
             setExtrasUnlocked(true)
@@ -209,10 +212,10 @@ export function PracticeEditor() {
           </ul>
           {variant === 'main' ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className="toy-btn toy-btn-sky min-h-12 bg-sky text-white" onClick={() => switchVariant('remix')}>
+              <button type="button" className="toy-btn toy-btn-sky min-h-12 bg-sky text-[#0c1428]" onClick={() => switchVariant('remix')}>
                 Try the Remix
               </button>
-              <button type="button" className="toy-btn min-h-12 bg-copper text-ink" onClick={() => switchVariant('debug')}>
+              <button type="button" className="toy-btn min-h-12 bg-copper text-[#1a120c]" onClick={() => switchVariant('debug')}>
                 Try Debug it
               </button>
             </div>
