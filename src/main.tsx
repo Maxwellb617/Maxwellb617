@@ -5,13 +5,16 @@ import './index.css'
 import App from './App.tsx'
 import { BuildProvider } from './state/BuildContext.tsx'
 import { ProgressProvider } from './state/ProgressContext.tsx'
+import { TutorProvider } from './tutor/TutorContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <ProgressProvider>
         <BuildProvider>
-          <App />
+          <TutorProvider>
+            <App />
+          </TutorProvider>
         </BuildProvider>
       </ProgressProvider>
     </BrowserRouter>

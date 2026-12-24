@@ -10,6 +10,8 @@ import { nudgeHaptic, prefersReducedMotion, type AnswerTone } from '../lib/answe
 import { checkSketch } from '../lib/checks.ts'
 import { formatDuration } from '../lib/dates.ts'
 import { useProgress } from '../state/ProgressContext.tsx'
+import { AskButton } from '../tutor/AskButton.tsx'
+import { useTutor } from '../tutor/TutorContext.tsx'
 import type { CheckResult, CheckRules, LineExplain } from '../types.ts'
 
 type Variant = 'main' | 'remix' | 'debug'
@@ -18,6 +20,7 @@ export function PracticeEditor() {
   const { promptId = '' } = useParams()
   const prompt = getPractice(promptId)
   const { progress, saveAttempt } = useProgress()
+  const { patchContext } = useTutor()
   const [variant, setVariant] = useState<Variant>('main')
   const startedAt = useMemo(() => Date.now(), [promptId, variant])
 
@@ -77,6 +80,20 @@ export function PracticeEditor() {
     setShowSolution(false)
     setExtrasUnlocked(false)
   }, [promptId, prompt?.starter])
+
+  useEffect(() => {
+    if (!prompt || !pack) return
+    patchContext({
+      threadId: `practice:${prompt.id}:${variant}`,
+      lessonTitle: pack.title,
+      lessonText: `${pack.task}\nWiring: ${prompt.wiring}`,
+      exercise: pack.task,
+      code,
+      answer: result ? result.messages.map((message) => `${message.ok ? 'Pass' : 'Look here'}: ${message.text}`).join('\n') : undefined,
+      grade: tone ?? undefined,
+      coaching: true,
+    })
+  }, [prompt, pack, variant, code, result, tone, patchContext])
 
   if (!prompt || !pack) {
     return (
@@ -156,6 +173,7 @@ export function PracticeEditor() {
       <p className="text-sm uppercase tracking-wide text-muted">{currentPrompt.level} practice</p>
       <h2 className="page-title">{currentPack.title}</h2>
       <p className="leading-7">{currentPack.task}</p>
+      <AskButton draft="Give me a hint for this writing prompt." patch={{ code, coaching: true }} />
       <p className="toy-card p-4 text-sm">Wiring: {currentPrompt.wiring}</p>
       <SimulatorTryLink link={SIMULATORS.starter} />
 
